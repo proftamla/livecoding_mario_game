@@ -14,17 +14,17 @@ def test_window_initializes_and_exits_cleanly(exit_event, monkeypatch):
     draw = renderer.draw
     observations = []
     received = []
-    wait = pygame.event.wait
+    get = pygame.event.get
 
-    def record_event():
-        event = wait()
-        received.append((event.type, getattr(event, "key", None)))
-        return event
+    def record_events():
+        events = get()
+        received.extend((event.type, getattr(event, "key", None)) for event in events)
+        return events
 
-    monkeypatch.setattr(pygame.event, "wait", record_event)
+    monkeypatch.setattr(pygame.event, "get", record_events)
 
-    def draw_and_request_exit(screen):
-        draw(screen)
+    def draw_and_request_exit(screen, stats):
+        draw(screen, stats)
         observations.append((screen.get_size(), pygame.display.get_caption()[0]))
         # An unrelated key must not prevent the subsequent exit event.
         pygame.event.post(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_a))
@@ -43,7 +43,7 @@ def test_window_initializes_and_exits_cleanly(exit_event, monkeypatch):
 def test_resources_are_released_if_rendering_fails(monkeypatch):
     renderer = Renderer()
 
-    def fail(screen):
+    def fail(screen, stats):
         raise RuntimeError("Simulated drawing failure")
 
     monkeypatch.setattr(renderer, "draw", fail)

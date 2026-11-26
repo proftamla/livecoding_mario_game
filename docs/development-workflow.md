@@ -39,4 +39,4 @@ Possible components: Game, GameState, Player, Platform, Coin, Enemy, optional Pr
 
 ## Present authorization
 
-Phase 1 and Phase 2 approved by the owner on 2026-11-26. Milestone 1 (project setup and the Pygame window) is authorized. Stop for owner confirmation after its verification before starting Milestone 2. Prior authorization established the local project and GitHub destination.
+Phases 1 and 2 approved; Milestone 1 confirmed on 2026-11-26. Milestone 2 (the timed game loop) is authorized. Stop for owner confirmation after its verification before starting Milestone 3. Prior authorization established the local project and GitHub destination.

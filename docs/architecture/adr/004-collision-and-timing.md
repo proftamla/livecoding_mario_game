@@ -22,3 +22,7 @@ Document update order and edge contact. Test thin solids, corners and trigger si
 ## Validation
 
 Review against the architecture and UML, then verify the relevant requirements using [the verification plan](../../testing/verification-plan.md). This record does not claim implementation or test completion.
+
+## Implementation note — Milestone 2
+
+The timing half of this decision is implemented with FixedStepTimer: 1/120-second steps, 0.1-second input cap and 12-update budget. Game delegates timing arithmetic to this pure helper for deterministic tests. Collision detection is still future work. Rendering receives an immutable LoopStats view until a gameplay session exists.

@@ -20,4 +20,4 @@ Phase 2 design was approved. Milestone 1 now implements the initial window slice
 - MVP excludes projectiles; no optional behavior is implemented early.
 - Environment versions, reference hardware and supported OS are verified in Milestone 1 before implementation proceeds.
 
-Approval record: APPROVED on 2026-11-26. Owner authorized Milestone 1 only. The original gate text below is retained for historical context. Milestone 1 is implemented and checked. Stop for owner confirmation before Milestone 2.
+Approval record: APPROVED on 2026-11-26. Milestone 1 subsequently confirmed. Milestone 2 implements the timed loop and awaits confirmation before Milestone 3. See [the current implementation notes](../implementation/milestone-2.md).

@@ -1,6 +1,6 @@
 # Milestone 1 — Project setup and Pygame window
 
-Status: implemented and locally checked; awaiting owner confirmation before Milestone 2.
+Status: CONFIRMED by owner on 2026-11-26. Milestone 2 authorized.
 Date: 2026-11-26. Phase 2 approved by the owner in this chat.
 
 ## Objective and requirements
@@ -45,4 +45,4 @@ The game is a desktop window. The documentation website is a separate localhost 
 
 ## Gate
 
-Wait for the owner to confirm Milestone 1 before implementing Milestone 2. See [verification results](../testing/milestone-1-results.md). No later game features have been implemented.
+The owner confirmed Milestone 1 on 2026-11-26 and authorized Milestone 2. See [verification results](../testing/milestone-1-results.md). No later game features have been implemented.

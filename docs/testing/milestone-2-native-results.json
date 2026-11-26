@@ -1,0 +1,30 @@
+[
+  {
+    "driver": "cocoa",
+    "size": [
+      960,
+      540
+    ],
+    "wall_seconds": 60.01,
+    "frames": 3562,
+    "updates": 7214,
+    "simulation_seconds": 60.117,
+    "average_fps": 59.34,
+    "exit_event": 256,
+    "clean_exit": true
+  },
+  {
+    "driver": "cocoa",
+    "size": [
+      960,
+      540
+    ],
+    "wall_seconds": 0.263,
+    "frames": 16,
+    "updates": 32,
+    "simulation_seconds": 0.267,
+    "average_fps": 57.13,
+    "exit_event": 768,
+    "clean_exit": true
+  }
+]

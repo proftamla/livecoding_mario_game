@@ -24,7 +24,7 @@ The initial dependency installation needs internet access. Once installed, the w
 - Read the six design decisions and the glossary.
 - Edit Markdown in VS Code, save, then click Refresh documentation. Website files are reloaded by refreshing the browser.
 
-Phase 1 is approved. Phase 2 is approved. Milestone 1 implements a static Pygame window; four lifecycle checks have passed. Milestone 2 awaits owner confirmation. This documentation website does not change those gates.
+Phase 1 is approved. Phase 2 is approved. Milestone 1 implements a static Pygame window; four lifecycle checks have passed. Milestone 1 is confirmed. Milestone 2 implements the timed loop and awaits confirmation before Milestone 3. This documentation website does not change those gates.
 
 ## Files and dependencies
 

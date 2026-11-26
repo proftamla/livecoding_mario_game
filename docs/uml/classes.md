@@ -4,12 +4,27 @@
 classDiagram
     class Game {
         +bool running
-        +float accumulator
+        +FixedStepTimer timer
+        +LoopStats stats
         +run()
-        +process_frame(elapsed)
+        +process_frame(elapsed, fps)
+        +update(dt)
         +restart()
         +shutdown()
     }
+    class FixedStepTimer {
+        +float accumulator
+        +advance(elapsed, update) int
+    }
+    class LoopStats {
+        +int frame_count
+        +int update_count
+        +float simulation_seconds
+        +float fps
+    }
+    Game "1" *-- "1" FixedStepTimer : owns timing
+    Game --> LoopStats : publishes diagnostics
+    Renderer ..> LoopStats : reads diagnostics
     class GameState {
         <<enumeration>>
         PLAYING
@@ -123,3 +138,5 @@ classDiagram
 ```
 
 Filled diamonds indicate exclusive runtime ownership. Open diamonds indicate injected adapters whose lifecycle is managed by the application. Dashed arrows indicate use/creation. No inheritance is proposed: static geometry is shared through AABB composition, not an artificial entity base class. Attributes shown are the important design fields, not exhaustive implementation signatures.
+
+Milestone 2 refinement: FixedStepTimer and LoopStats are implemented. GameSession, Player and other gameplay classes remain target design. Renderer currently accepts LoopStats; its session view is future work. No player behavior is introduced by the loop.

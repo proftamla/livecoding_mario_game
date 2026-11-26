@@ -107,3 +107,7 @@ No disk persistence or high-score storage is required. Resource setup/cleanup be
 ## Verification and unresolved environment details
 
 [Traceability](../testing/verification-plan.md) defines planned checks, not completed tests. Exact dependency versions, OS scope, reference hardware, window size and tuned movement constants will be established during approved milestones. Initial level design should fit a single viewport; camera scrolling is outside MVP. Verify jump reachability and safe spawn before accepting the level.
+
+## Milestone 2 refinement
+
+Game delegates fixed-step accumulation to FixedStepTimer (`src/game/timing.py`). A frozen LoopStats record (`src/game/loop_stats.py`) conveys diagnostic state to Renderer. Game.update is the future gameplay hook; it currently advances diagnostics only. No new dependency or gameplay subsystem is introduced. See [implementation details](../implementation/milestone-2.md).

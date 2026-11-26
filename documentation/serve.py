@@ -21,8 +21,10 @@ class Handler(BaseHTTPRequestHandler):
             return
         allowed = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/style.css": "style.css"}
         file = SITE / allowed[path] if path in allowed else None
-        if path == "/media/milestone-1-window.png":
-            file = ROOT / "docs/screenshots/milestone-1-window.png"
+        if path in {"/media/milestone-1-window.png", "/media/milestone-2-loop.png"}:
+            file = ROOT / "docs/screenshots" / path.rsplit("/", 1)[-1]
+        if path == "/data/milestone-2-native-results.json":
+            file = ROOT / "docs/testing/milestone-2-native-results.json"
         if path.startswith("/vendor/"):
             candidate = (SITE / "node_modules" / path[len("/vendor/"):]).resolve()
             if candidate.is_relative_to(SITE / "node_modules") and candidate.suffix in {".js", ".mjs", ".css", ".woff", ".woff2"}:

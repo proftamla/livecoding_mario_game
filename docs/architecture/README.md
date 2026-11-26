@@ -1,7 +1,7 @@
 # Phase 2 — Architecture and design review
 
 Status: APPROVED by project owner on 2026-11-26.
-Phases 1 and 2 are approved; Milestone 1 implements the initial window slice.
+Phases 1 and 2 are approved; Milestones 1 and 2 implement the window and timing foundation.
 
 ## Deliverables
 
@@ -18,4 +18,4 @@ Phases 1 and 2 are approved; Milestone 1 implements the initial window slice.
 - Every Must functional requirement mapped to planned checks.
 - Projectiles excluded; environment versions, OS scope, hardware and dimensions remain setup decisions.
 
-Approval record: APPROVED on 2026-11-26. Owner authorized Milestone 1 only. The original gate text below is retained for historical context. Milestone 1 is implemented and checked. Stop for owner confirmation before Milestone 2.
+Approval record: APPROVED on 2026-11-26. Milestone 1 subsequently confirmed. Milestone 2 implements the timed loop and awaits confirmation before Milestone 3. See [the current implementation notes](../implementation/milestone-2.md).

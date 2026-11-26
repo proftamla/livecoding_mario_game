@@ -5,6 +5,7 @@ import pygame
 from src.entities.player import Player
 from src.systems.input_frame import InputFrame
 from src.systems.input_manager import InputManager
+from src.systems.physics import PhysicsSystem
 
 from src.game.config import FIXED_DT, TARGET_FPS, WINDOW_SIZE, WINDOW_TITLE
 from src.game.loop_stats import LoopStats
@@ -23,12 +24,18 @@ class Game:
         self.stats = LoopStats()
         self.running = False
         self.player = Player()
+        self.physics = PhysicsSystem()
         self.input_manager = input_manager if input_manager is not None else InputManager()
         self.input = InputFrame()
+        self.pending_jump = False
 
     def update(self, dt: float) -> None:
         """Advance the player and diagnostics by one equal simulation step."""
+        if self.pending_jump:
+            self.player.request_jump()
+            self.pending_jump = False  # Consume once, even when airborne.
         self.player.move_horizontal(self.input.horizontal, dt, WINDOW_SIZE[0])
+        self.physics.step_player(self.player, dt)
         self.stats = LoopStats(
             frame_count=self.stats.frame_count,
             update_count=self.stats.update_count + 1,
@@ -42,6 +49,9 @@ class Game:
         """Advance updates separately from drawing; elapsed is measured in seconds."""
         if input_frame is not None:
             self.input = input_frame
+            if input_frame.focus_lost:
+                self.pending_jump = False
+            self.pending_jump = self.pending_jump or input_frame.jump_pressed
         self.timer.advance(elapsed, self.update)
         self.stats = LoopStats(
             frame_count=self.stats.frame_count + 1,
@@ -56,6 +66,7 @@ class Game:
         self.stats = LoopStats()
         self.player = Player()
         self.input = InputFrame()
+        self.pending_jump = False
         self.input_manager.reset()
         try:
             pygame.display.init()

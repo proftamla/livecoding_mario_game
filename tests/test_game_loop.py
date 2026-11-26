@@ -78,3 +78,38 @@ def test_keyboard_drives_player_and_release_stops_before_quit(monkeypatch):
     assert positions[0] == (expected_x, PLAYER_SPEED)
     assert positions[1] == (expected_x, 0)
     assert game.player.x == expected_x
+
+
+def test_space_held_through_landing_needs_fresh_press_to_jump_again(monkeypatch):
+    from src.game.config import PLAYER_SPAWN
+
+    class Clock:
+        def tick(self, target):
+            return 100
+
+        def get_fps(self):
+            return 10.0
+
+    batches = iter(
+        [[pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE)]]
+        + [[] for _ in range(9)]
+        + [[pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE, repeat=True)]]
+        + [[pygame.event.Event(pygame.KEYUP, key=pygame.K_SPACE),
+            pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE)]]
+        + [[pygame.event.Event(pygame.QUIT)]]
+    )
+    monkeypatch.setattr(pygame.time, 'Clock', Clock)
+    monkeypatch.setattr(pygame.event, 'get', lambda: next(batches))
+    renderer = Renderer()
+    draw = renderer.draw
+    snapshots = []
+
+    def observe(screen, stats, player):
+        snapshots.append(player)
+        draw(screen, stats, player)
+
+    monkeypatch.setattr(renderer, 'draw', observe)
+    Game(renderer).run()
+    assert snapshots[0].y < PLAYER_SPAWN[1]
+    assert all(p.grounded and p.y == PLAYER_SPAWN[1] for p in snapshots[7:11])
+    assert snapshots[-1].y < PLAYER_SPAWN[1] and not snapshots[-1].grounded

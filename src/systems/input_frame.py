@@ -7,3 +7,6 @@ from dataclasses import dataclass
 class InputFrame:
     horizontal: int = 0  # -1 left, 0 neutral, +1 right
     quit_requested: bool = False
+
+    jump_pressed: bool = False
+    focus_lost: bool = False

@@ -24,7 +24,7 @@ The initial dependency installation needs internet access. Once installed, the w
 - Read the six design decisions and the glossary.
 - Edit Markdown in VS Code, save, then click Refresh documentation. Website files are reloaded by refreshing the browser.
 
-Phases 1 and 2 are approved; Milestones 1 and 2 confirmed. Milestone 3 implements player controls and awaits confirmation before Milestone 4. Current test evidence is linked below.
+Phases 1 and 2 approved; Milestones 1–3 confirmed. Milestone 4 implements jumping/gravity and awaits confirmation before Milestone 5. Current evidence is linked below.
 
 ## Files and dependencies
 
@@ -49,6 +49,10 @@ Each viewer uses a 9:16 portrait frame. Fit width shows the overall diagram; Rea
 
 The complete Mermaid models remain in the original Markdown files. Portrait framing changes presentation without removing relationships from the models.
 
-## Current milestone
+## Historical milestone record — Milestone 3
 
 Milestones 1 and 2 confirmed. Milestone 3 implements horizontal player controls and awaits confirmation before Milestone 4. Current evidence: [Milestone 3 results](../docs/testing/milestone-3-results.md). Earlier milestone descriptions above are historical.
+
+## Milestone 4 status
+
+Milestones 1–3 are confirmed. Milestone 4 adds jumping/gravity with a temporary floor and awaits confirmation before Milestone 5. Current evidence: [Milestone 4 results](../docs/testing/milestone-4-results.md). Earlier milestone sections are historical.

@@ -1,6 +1,6 @@
 # Milestone 3 — Player and keyboard controls
 
-Status: implemented and locally checked; awaiting owner confirmation before Milestone 4.
+Status: CONFIRMED by owner on 2026-11-26; Milestone 4 authorized.
 Date: 2026-11-26. Owner confirmed Milestone 2 and authorized player/keyboard controls in chat.
 
 ## Objective and requirements
@@ -76,3 +76,7 @@ See [verification results](../testing/milestone-3-results.md). No new dependenci
 ## Verification outcome
 
 35 automated tests passed; all 10 scripted native Cocoa stages passed. Physical-key review and debugger stepping remain explicit manual checks. See the results document above.
+
+## Subsequent confirmation
+
+Owner confirmed Milestone 3 and authorized Milestone 4 on 2026-11-26. Earlier implementation/status statements record that historical slice; current gate is Milestone 4 review before Milestone 5.

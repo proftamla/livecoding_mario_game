@@ -1,0 +1,63 @@
+{
+  "driver": "cocoa",
+  "physical_input_tested": false,
+  "clean_exit": true,
+  "stages": [
+    {
+      "stage": "grounded warmup",
+      "x": 460.0,
+      "y": 350.0,
+      "vy": 0.0,
+      "grounded": true,
+      "passed": true
+    },
+    {
+      "stage": "Space starts jump",
+      "x": 460.0,
+      "y": 281.375,
+      "vy": -330.0,
+      "grounded": false,
+      "passed": true
+    },
+    {
+      "stage": "airborne fresh press rejected",
+      "x": 460.0,
+      "y": 260.75,
+      "vy": -180.0,
+      "grounded": false,
+      "passed": true
+    },
+    {
+      "stage": "held Space lands without autojump",
+      "x": 460.0,
+      "y": 350.0,
+      "vy": 0.0,
+      "grounded": true,
+      "passed": true
+    },
+    {
+      "stage": "held Space stays grounded",
+      "x": 460.0,
+      "y": 350.0,
+      "vy": 0.0,
+      "grounded": true,
+      "passed": true
+    },
+    {
+      "stage": "fresh jump with horizontal movement",
+      "x": 460.0,
+      "y": 350.0,
+      "vy": 0.0,
+      "grounded": true,
+      "passed": false
+    },
+    {
+      "stage": "release and land",
+      "x": 460.0,
+      "y": 350.0,
+      "vy": 0.0,
+      "grounded": true,
+      "passed": true
+    }
+  ]
+}

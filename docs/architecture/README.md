@@ -18,4 +18,4 @@ Phases 1 and 2 are approved; Milestones 1 and 2 implement the window and timing 
 - Every Must functional requirement mapped to planned checks.
 - Projectiles excluded; environment versions, OS scope, hardware and dimensions remain setup decisions.
 
-Approval record: APPROVED on 2026-11-26. Milestones 1 and 2 subsequently confirmed. Milestone 3 adds player and keyboard controls; await confirmation before Milestone 4. See [implementation notes](../implementation/milestone-3.md).
+Approval record: APPROVED on 2026-11-26. Milestones 1–3 subsequently confirmed. Milestone 4 implements jumping/gravity with a temporary floor; await confirmation before Milestone 5. See [implementation notes](../implementation/milestone-4.md).

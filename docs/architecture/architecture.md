@@ -115,3 +115,7 @@ Game delegates fixed-step accumulation to FixedStepTimer (`src/game/timing.py`).
 ## Milestone 3 refinement
 
 Player is now a plain Python entity. InputManager maintains held keys from SDL key-down/up events, clears them on focus changes and emits immutable InputFrame data. PlayerView is an immutable render snapshot. Game temporarily owns the Player directly; Level ownership remains the target for the later level milestone. The renderer reads snapshots, not mutable input state. This slice implements only horizontal movement and window-edge clamping, not physics/platform collisions.
+
+## Milestone 4 refinement
+
+PhysicsSystem now applies vertical acceleration, a downward velocity cap and a scalar floor constraint. Player.request_jump requires grounded state. InputFrame carries a Space press edge and a focus-loss signal; Game retains a pending edge until one fixed update, consumes it even if airborne, and clears it on focus loss. Raised-platform geometry and CollisionManager remain Milestone 5 work. This temporary floor allows independent vertical-motion verification without implementing the next milestone early.

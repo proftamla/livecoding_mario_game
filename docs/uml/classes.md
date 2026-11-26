@@ -45,6 +45,7 @@ classDiagram
     class InputFrame {
         +int horizontal
         +bool jump_pressed
+        +bool focus_lost
         +bool restart_pressed
         +bool quit_requested
     }
@@ -71,6 +72,8 @@ classDiagram
         +int width
         +int height
         +float vx
+        +float vy
+        +bool grounded
     }
     Player ..> PlayerView : creates snapshot
     Renderer ..> PlayerView : reads geometry
@@ -115,7 +118,7 @@ classDiagram
         +from_definition(definition) Level
     }
     class PhysicsSystem {
-        +step_player(player, platforms, dt)
+        +step_player(player, dt)
     }
     class CollisionManager {
         +move_and_resolve(body, solids, axis, delta)
@@ -141,6 +144,7 @@ classDiagram
     Level "1" *-- "1..*" Enemy
     Level "1" *-- "1" Goal
     LevelDefinition ..> Level : creates fresh instances
+    Game --> PhysicsSystem : current vertical update
     GameSession --> PhysicsSystem
     GameSession --> CollisionManager : trigger queries
     PhysicsSystem --> CollisionManager : solid resolution
@@ -155,6 +159,4 @@ classDiagram
 
 Filled diamonds indicate exclusive runtime ownership. Open diamonds indicate injected adapters whose lifecycle is managed by the application. Dashed arrows indicate use/creation. No inheritance is proposed: static geometry is shared through AABB composition, not an artificial entity base class. Attributes shown are the important design fields, not exhaustive implementation signatures.
 
-Milestone 2 refinement: FixedStepTimer and LoopStats are implemented. GameSession, Player and other gameplay classes remain target design. Renderer currently accepts LoopStats; its session view is future work. No player behavior is introduced by the loop.
-
-Milestone 3: Player horizontal movement, InputManager.poll/reset and InputFrame horizontal/quit fields now exist. PlayerView carries immutable geometry to Renderer. Jump/restart input edges, vertical motion, health and Level remain future work. Renderer currently accepts surface, LoopStats and PlayerView; the session rendering view is still target design.
+Implementation status after Milestone 4: window lifecycle, timing, Player movement/jump, InputManager, InputFrame and PhysicsSystem vertical motion are implemented. PlayerView carries immutable X/Y/velocity/grounded state. Game owns the Player directly until Level exists. Renderer currently accepts surface, LoopStats and PlayerView. Health, restart input, GameSession, raised platforms, general collisions and other later features remain target design. PhysicsSystem's current two-argument method uses a scalar floor; later solid geometry will refine that interface.

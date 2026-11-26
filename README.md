@@ -4,10 +4,12 @@ Educational Python/Pygame platform adventure developed systematically through th
 
 ## Current status
 
-Phase 1 and Phase 2 approved on 2026-11-26. **Milestones 1 and 2 confirmed. Milestone 3 adds player and keyboard controls; awaiting confirmation before Milestone 4.**
+Phase 1 and Phase 2 approved on 2026-11-26. **Milestones 1–3 confirmed. Milestone 4 adds jumping and gravity; awaiting confirmation before Milestone 5.**
 
-The 960×540 Pygame window now contains a placeholder player. Move with Left/Right or A/D; release to stop. Opposite keys cancel and window boundaries keep the player visible. Escape/close exits. Jumping and gravity are not implemented yet.
+The 960×540 Pygame window now contains a placeholder player. Move with Left/Right or A/D; release to stop. Opposite keys cancel and window boundaries keep the player visible. Escape/close exits. Space jumps while grounded; gravity returns the player to a temporary flat floor. Raised platforms and the collision system are not implemented yet.
 
+- [Milestone 4 explanation](docs/implementation/milestone-4.md)
+- [Milestone 4 verification results](docs/testing/milestone-4-results.md)
 - [Milestone 3 explanation](docs/implementation/milestone-3.md)
 - [Milestone 3 verification results](docs/testing/milestone-3-results.md)
 - [Milestone 2 explanation](docs/implementation/milestone-2.md)
@@ -31,7 +33,7 @@ npm ci --prefix documentation
 python3 documentation/serve.py
 ```
 
-Open http://127.0.0.1:8765. This runs the documentation viewer; Milestone 3 awaits confirmation before Milestone 4.
+Open http://127.0.0.1:8765. This runs the documentation viewer; Milestone 4 awaits confirmation before Milestone 5.
 
 ## Technology
 
@@ -62,7 +64,7 @@ To run without activating the environment:
 .venv/bin/python -m src.main
 ```
 
-Escape or the window close button exits. Use Left/Right or A/D to move; Space does not jump yet. Click the game window to focus it.
+Escape or the window close button exits. Use Left/Right or A/D to move; Space jumps while grounded. Click the game window to focus it.
 
 Run tests:
 
@@ -77,20 +79,20 @@ Tests use SDL's dummy display; launching the game normally uses the native deskt
 
 Open this repository folder. The Python, Python Debugger and Pylance extensions are already installed locally; recommended extensions are listed in `.vscode/extensions.json`.
 
-Use **Python: Select Interpreter** from the Command Palette if necessary and choose `.venv/bin/python`. Open `src/main.py`, choose **Platform Adventure — Milestone 3** in Run and Debug, then press **F5**. The launch configuration explicitly uses `.venv` and the repository working directory.
+Use **Python: Select Interpreter** from the Command Palette if necessary and choose `.venv/bin/python`. Open `src/main.py`, choose **Platform Adventure — Milestone 4** in Run and Debug, then press **F5**. The launch configuration explicitly uses `.venv` and the repository working directory.
 
 For debugging, click the gutter beside the `Game(Renderer()).run()` line to set a breakpoint. F5 starts/continues; F10 steps over; F11 steps into; Shift+F5 stops. Interactive breakpoint stepping is documented but not yet manually verified. The Testing panel discovers the pytest suite.
 
 ## Next step
 
-Review player movement and Milestone 3 results. Confirm Milestone 3 before development begins on Milestone 4: jumping and gravity.
+Review the jump/landing behavior and Milestone 4 results. Confirm Milestone 4 before development begins on Milestone 5: platforms and collision detection.
 
 ## Roadmap
 
-Requirements and architecture approved → Milestones 1–2 confirmed → Milestone 3 review → remaining incremental implementation → full QA → local execution verification → documentation completion → GitHub readiness.
+Requirements and architecture approved → Milestones 1–3 confirmed → Milestone 4 review → remaining incremental implementation → full QA → local execution verification → documentation completion → GitHub readiness.
 
 ## Known issues and screenshots
 
-No confirmed game defect from the current checks. Physical close/Escape interaction and interactive debugger stepping remain manual review checks; see the results document. Jumping, gravity and later gameplay features remain unimplemented.
+No confirmed game defect from the current checks. Physical close/Escape interaction and interactive debugger stepping remain manual review checks; see the results document. Raised platforms, their collision system and later gameplay features remain unimplemented. See Milestone 4 results for the investigated native test interruption.
 
-![Milestone 3 player controls](docs/screenshots/milestone-3-player.png)
+![Milestone 4 jump](docs/screenshots/milestone-4-jump.png)

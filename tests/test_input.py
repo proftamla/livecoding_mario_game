@@ -70,7 +70,7 @@ def test_focus_loss_clears_held_keys_until_fresh_focused_press(manager):
     assert manager.poll().horizontal == -1
 
 
-def test_jump_and_unrelated_keys_have_no_effect_in_this_milestone(manager):
+def test_space_and_up_do_not_create_horizontal_motion(manager):
     post(pygame.KEYDOWN, key=pygame.K_SPACE)
     post(pygame.KEYDOWN, key=pygame.K_UP)
     assert manager.poll().horizontal == 0
@@ -81,3 +81,26 @@ def test_quit_remains_available_even_when_unfocused(manager, exit_type):
     post(pygame.WINDOWFOCUSLOST)
     post(exit_type, key=pygame.K_ESCAPE)
     assert manager.poll().quit_requested
+
+
+def test_space_is_a_press_edge_not_a_held_or_repeat_request(manager):
+    post(pygame.KEYDOWN, key=pygame.K_SPACE)
+    assert manager.poll().jump_pressed
+    assert not manager.poll().jump_pressed
+    post(pygame.KEYDOWN, key=pygame.K_SPACE, repeat=True)
+    assert not manager.poll().jump_pressed
+    post(pygame.KEYUP, key=pygame.K_SPACE)
+    post(pygame.KEYDOWN, key=pygame.K_SPACE)
+    assert manager.poll().jump_pressed
+
+
+def test_repeat_without_initial_press_does_not_create_jump(manager):
+    post(pygame.KEYDOWN, key=pygame.K_SPACE, repeat=True)
+    assert not manager.poll().jump_pressed
+
+
+def test_focus_loss_in_same_event_batch_cancels_jump(manager):
+    post(pygame.KEYDOWN, key=pygame.K_SPACE)
+    post(pygame.WINDOWFOCUSLOST)
+    frame = manager.poll()
+    assert frame.focus_lost and not frame.jump_pressed

@@ -7,6 +7,7 @@ from src.systems.input_frame import InputFrame
 LEFT_KEYS = {pygame.K_LEFT, pygame.K_a}
 RIGHT_KEYS = {pygame.K_RIGHT, pygame.K_d}
 MOVEMENT_KEYS = LEFT_KEYS | RIGHT_KEYS
+CONTROL_KEYS = MOVEMENT_KEYS | {pygame.K_SPACE}
 
 
 class InputManager:
@@ -19,6 +20,8 @@ class InputManager:
 
     def poll(self) -> InputFrame:
         quit_requested = False
+        jump_pressed = False
+        focus_lost = False
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 quit_requested = True
@@ -27,15 +30,23 @@ class InputManager:
             elif event.type == pygame.WINDOWFOCUSLOST:
                 self.held_keys.clear()
                 self.focused = False
+                jump_pressed = False
+                focus_lost = True
             elif event.type == pygame.WINDOWFOCUSGAINED:
                 # Require a fresh press instead of resuming an old held direction.
                 self.held_keys.clear()
                 self.focused = True
             elif event.type == pygame.KEYDOWN and self.focused:
-                if event.key in MOVEMENT_KEYS:
+                if event.key == pygame.K_SPACE and event.key not in self.held_keys:
+                    if not getattr(event, "repeat", False):
+                        jump_pressed = True
+                if event.key in CONTROL_KEYS:
                     self.held_keys.add(event.key)
             elif event.type == pygame.KEYUP:
                 self.held_keys.discard(event.key)
         left = bool(self.held_keys & LEFT_KEYS)
         right = bool(self.held_keys & RIGHT_KEYS)
-        return InputFrame(horizontal=int(right) - int(left), quit_requested=quit_requested)
+        return InputFrame(
+            horizontal=int(right) - int(left), quit_requested=quit_requested,
+            jump_pressed=jump_pressed, focus_lost=focus_lost,
+        )

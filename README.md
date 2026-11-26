@@ -4,15 +4,20 @@ Educational Python/Pygame platform adventure developed systematically through th
 
 ## Current status
 
-Phase 1 requirements are drafted and awaiting approval. No game code has been implemented. Creating this workspace is authorized setup, not approval of requirements or architecture.
+Phase 1 was approved on 2026-11-26. Phase 2 architecture and UML are documented and awaiting approval. No game code has been implemented.
 
 - [Phase 1 requirements](docs/requirements/phase-1-requirements.md)
+- [Phase 2 review and architecture](docs/architecture/README.md)
+- [Architecture overview](docs/architecture/overview.md)
+- [UML diagrams](docs/uml/README.md)
+- [Architecture Decision Records](docs/architecture/adr/README.md)
+- [Verification design](docs/testing/verification-plan.md)
 - [Development workflow](docs/development-workflow.md)
 - Repository: https://github.com/proftamla/livecoding_mario_game
 
 ## Technology
 
-Python, Pygame, Visual Studio Code, Git, GitHub. The proposed execution target is a local desktop window, not a browser or localhost server.
+Python, Pygame, Visual Studio Code, Git, GitHub. The execution target is a local desktop window, not a browser or localhost server.
 
 ## Open in VS Code
 
@@ -24,7 +29,7 @@ Application commands, dependency versions, virtual-environment instructions and 
 
 ## Next step
 
-Review Phase 1 and resolve its open decisions. Architecture and Mermaid UML follow explicit approval; implementation follows architecture approval.
+Review and explicitly approve Phase 2 before Milestone 1: project setup and game window. Implement one milestone at a time, verify it, and wait for confirmation before the next.
 
 ## Roadmap
 

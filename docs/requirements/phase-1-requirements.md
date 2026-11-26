@@ -1,7 +1,7 @@
 # Phase 1 — Requirements Engineering
 
-Status: DRAFT — awaiting project-owner approval. Date: 2026-11-26.
-No code has been written. Proposed defaults are not yet approved.
+Status: APPROVED by project owner on 2026-11-26.
+No code has been written. Approval accepts the documented MVP defaults. Environment-specific details remain to be verified before implementation.
 
 ## 1. Project vision
 
@@ -43,7 +43,7 @@ One person may hold several roles.
 
 ## 5. Functional requirements
 
-Must = required for MVP; Could = optional. Numerical gameplay defaults below are proposed.
+Must = required for MVP; Could = optional. Numerical gameplay defaults below were accepted with Phase 1 approval.
 
 | ID | Description | Priority | Story | Acceptance criteria |
 |---|---|---|---|---|
@@ -53,20 +53,20 @@ Must = required for MVP; Could = optional. Numerical gameplay defaults below are
 | FR-004 | Gravity | Must | US-003 | An unsupported player accelerates downward and stops falling on solid ground or a platform. |
 | FR-005 | Platform interaction | Must | US-003 | Player lands and stands without sinking or visible jitter. Solid sides and undersides block passage. |
 | FR-006 | Coin collection | Must | US-004 | Touching a coin removes it; each coin is collected once per playthrough. |
-| FR-007 | Score management | Must | US-004 | Each coin adds 10 points (proposed); displayed score updates and resets to zero on restart. |
+| FR-007 | Score management | Must | US-004 | Each coin adds 10 points (approved default); displayed score updates and resets to zero on restart. |
 | FR-008 | Enemy movement | Must | US-005 | At least one enemy patrols between defined limits and reverses at those limits. |
 | FR-009 | Collision detection | Must | US-003–008 | Collisions consistently trigger solid-surface, coin, enemy, fall and exit behavior. |
-| FR-010 | Player lives and health | Must | US-006 | Start with 3 health points (proposed). Contact removes one point followed by 1 second immunity (proposed). Falling removes one point and respawns player if health remains. |
+| FR-010 | Player lives and health | Must | US-006 | Start with 3 health points (approved default). Contact removes one point followed by 1 second immunity (approved default). Falling removes one point and respawns player if health remains. |
 | FR-011 | Game-over state | Must | US-007 | Zero health displays game over and stops active gameplay updates. Health never becomes negative. |
 | FR-012 | Restart functionality | Must | US-007 | R from game over or victory resets player position, health, score, coins and enemies. |
-| FR-013 | Goal and winning state | Must | US-008 | Reaching exit alive displays victory and stops active gameplay. All coins are not required (proposed). |
+| FR-013 | Goal and winning state | Must | US-008 | Reaching exit alive displays victory and stops active gameplay. All coins are not required (approved default). |
 | FR-014 | Gameplay interface | Must | US-009 | Show score, health, controls and applicable game-over/victory message without obscuring essential gameplay. |
 | FR-015 | Application exit | Must | US-011 | Window close or Escape exits cleanly during gameplay and terminal states. |
 | FR-016 | Projectile mechanics | Could | US-012 | Excluded from MVP acceptance unless approved with detailed behavior and tests. |
 
 ## 6. Non-functional requirements
 
-| ID | Category | Proposed requirement |
+| ID | Category | Approved requirement |
 |---|---|---|
 | NFR-001 | Performance | Target 60 FPS; average at least 55 FPS in a representative 60-second session on agreed reference hardware. Movement and physics use elapsed time. |
 | NFR-002 | Usability | Controls are visible before/during play; a new player can identify movement, jump, restart and exit controls from the interface. |
@@ -122,11 +122,13 @@ Outside proposed MVP: projectiles, multiple levels, saving, multiplayer, advance
 
 ## 11. Validation and approval
 
-Pending decisions: desktop execution target; target OS; gameplay defaults (3 health, 1-second immunity, 10 points per coin, coins optional for victory); one-level scope; performance reference hardware; exact dimensions and versions before implementation.
+Owner approval: “I approve Phase 1. Please proceed with Phase 2: architecture, Mermaid UML diagrams, and design decisions, and save the documentation in the project folder.”
 
-Current machine is macOS; this does not automatically establish the supported-platform scope.
+Approval covers the documented MVP: desktop execution, one level, 3 health points, 1-second damage immunity, 10 points per coin, and coins optional for victory. Historical “proposed” wording above records the original draft; these defaults now form the requirements baseline.
 
-Approval record: NOT APPROVED. Workspace creation does not constitute Phase 1 approval. Stop before architecture/UML until explicit owner approval.
+Environment details still require verification before implementation: target OS support, performance reference hardware, window dimensions, and Python/Pygame versions. The local machine is macOS; no additional OS support is claimed.
+
+Phase 2 is authorized. Phase 3 implementation is not yet approved.
 
 ## 12. Test and defect records
 

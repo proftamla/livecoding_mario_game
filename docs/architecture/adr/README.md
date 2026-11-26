@@ -1,0 +1,10 @@
+# Architecture Decision Records
+
+All decisions are proposed until Phase 2 is approved.
+
+- [ADR-001: Use Pygame for desktop presentation](001-use-pygame.md)
+- [ADR-002: Use a small modular architecture](002-modular-architecture.md)
+- [ADR-003: Separate gameplay rules from Pygame adapters](003-separate-model-rendering.md)
+- [ADR-004: Use fixed steps and axis-separated swept solid collisions](004-collision-and-timing.md)
+- [ADR-005: Use explicit states and replace the run on restart](005-game-state-and-restart.md)
+- [ADR-006: Use immutable level definitions and central configuration](006-level-data-and-configuration.md)

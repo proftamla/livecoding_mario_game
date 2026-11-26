@@ -39,4 +39,4 @@ Possible components: Game, GameState, Player, Platform, Coin, Enemy, optional Pr
 
 ## Present authorization
 
-Owner requested a local folder named livecoding_mario_game under Documents, its Phase 1 documentation, connection to the specified public GitHub repository, and opening in VS Code. This authorizes workspace/documentation setup; it does not approve Phase 1 or Phase 2 or authorize bypassing their gates.
+Phase 1 approved by the owner on 2026-11-26. Phase 2 architecture, Mermaid UML and design decisions authorized and documented. Stop for explicit Phase 2 approval before implementation. Prior authorization established the local project and GitHub destination. Each implementation increment still requires confirmation before the next.

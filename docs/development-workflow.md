@@ -1,0 +1,42 @@
+# Development workflow
+
+## Technology and teaching approach
+
+Python, Pygame, VS Code, Git and GitHub. Explain decisions as architect, requirements engineer, developer, QA engineer and mentor. Preserve modularity and understandable code suitable for live educational demonstration. Debug systematically rather than rewriting everything.
+
+## Phase gates
+
+1. Requirements: vision, problem statement, stakeholders, stories, FRs, NFRs, constraints, assumptions, dependencies, risks, MVP and measurable acceptance criteria. No code. Stop for explicit approval.
+2. Architecture and design: modular responsibilities, module structure and Mermaid UML for use cases, classes, sequences, activities and components. Mermaid flowcharts may represent unsupported diagram types. Show appropriate relationships, inheritance, composition and aggregation. Cover initialization, movement, jumping, coins, enemy contact, game over and restart in sequence diagrams. Record ADRs for Pygame, modularity, logic/rendering separation, collisions and states. Stop for explicit approval before implementation.
+3. Setup and implementation: verify Python, VS Code and Python extension; create virtual environment; install dependencies; document running/debugging. One milestone at a time unless explicitly requested otherwise. Explain objective, requirement IDs, affected modules, design, code, file placement and commands; run or describe relevant tests; verify functionality; wait for confirmation before next increment.
+4. QA: testing integrated throughout development. Unit, integration, system, regression and manual testing; pytest and appropriate mocks. Test logic independently of rendering where practical. Record complete test cases and defect lifecycle. Test each feature immediately.
+5. Local execution: verify VS Code launch, documented command, virtual environment, minimal dependencies, reproducible setup and debugging before publication.
+6. Documentation: maintain README, description, features, requirements, install/development/run/test instructions, architecture, UML, structure, known issues, roadmap and screenshots. A GitHub visitor must be able to run independently.
+7. Git/GitHub: use Git progressively from the beginning with meaningful feat/test/docs commits. Before publication verify ignore rules, temporary files, secrets, dependencies, passing tests, complete README, UML and screenshots or demonstration GIF if possible. Final deliverables include source, modular design, UML, requirements, tests, installation instructions, README, Git history and GitHub repository.
+
+Review and explicitly approve each phase before moving to the next. Testing, documentation and Git progress throughout, despite their dedicated review phases.
+
+## Implementation milestones
+
+1. Project setup and game window
+2. Game loop
+3. Player and keyboard controls
+4. Jumping and gravity
+5. Platforms and collision detection
+6. Coins and score
+7. Enemies
+8. Lives and health
+9. Game over and restart
+10. Goal and winning state
+11. Optional projectiles
+12. UI improvements and polish
+
+## Proposed future structure
+
+README.md, requirements.txt, .gitignore; docs/{requirements,architecture,uml,testing}; src/main.py and src/{game,entities,levels,systems,ui}; tests; assets/{images,sounds,fonts}.
+
+Possible components: Game, GameState, Player, Platform, Coin, Enemy, optional Projectile, CollisionManager, Level, UI, InputManager. These are design candidates, not approved architecture. Explain structural changes. Create source/dependency/debug configuration during approved implementation, not during requirements documentation setup.
+
+## Present authorization
+
+Owner requested a local folder named livecoding_mario_game under Documents, its Phase 1 documentation, connection to the specified public GitHub repository, and opening in VS Code. This authorizes workspace/documentation setup; it does not approve Phase 1 or Phase 2 or authorize bypassing their gates.

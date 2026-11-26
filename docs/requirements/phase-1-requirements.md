@@ -128,7 +128,7 @@ Approval covers the documented MVP: desktop execution, one level, 3 health point
 
 Environment details still require verification before implementation: target OS support, performance reference hardware, window dimensions, and Python/Pygame versions. The local machine is macOS; no additional OS support is claimed.
 
-Phase 2 was subsequently approved on 2026-11-26. Milestones 1–3 confirmed. Milestone 4 authorized and awaits confirmation before Milestone 5.
+Phase 2 was subsequently approved on 2026-11-26. Milestones 1–4 confirmed. Milestone 5 authorized and awaits confirmation before Milestone 6.
 
 ## 12. Test and defect records
 
@@ -143,3 +143,7 @@ Milestones 1 and 2 confirmed. FR-002 is implemented for horizontal movement, ali
 ## Implementation progress — Milestone 4
 
 FR-003 and FR-004 now have automated and scripted native jump/gravity/landing evidence with a temporary scalar floor. Physical-key review remains explicit. FR-005 raised-platform interaction and FR-009 general solid collision remain future work. Confirm Milestone 4 before starting Milestone 5.
+
+## Implementation progress — Milestone 5
+
+FR-005 now has solid-platform landing, support, side/underside and edge-departure evidence. FR-009 solid collision detection is implemented; coin/enemy/goal trigger behavior remains future acceptance work. Milestone 5 uses static rectangles, a safe full-width ground slab and two raised platforms. Physical-key review remains explicit. Confirm Milestone 5 before coins/score in Milestone 6.

@@ -3,6 +3,9 @@
 import pytest
 
 from src.entities.player import Player
+from src.levels.definition import GROUND_AND_WALLS
+
+SOLIDS = tuple(p.bounds for p in GROUND_AND_WALLS)
 from src.game.config import FIXED_DT, GROUND_Y, JUMP_SPEED, MAX_FALL_SPEED, PLAYER_SPAWN
 from src.game.game import Game
 from src.systems.input_frame import InputFrame
@@ -23,10 +26,10 @@ def test_jump_requires_grounding_and_airborne_attempt_cannot_reset_velocity():
 def test_unsupported_player_accelerates_downward():
     player = Player(y=100, grounded=False)
     physics = PhysicsSystem()
-    physics.step_player(player, FIXED_DT)
+    physics.step_player(player, FIXED_DT, SOLIDS)
     first_speed = player.vy
     first_y = player.y
-    physics.step_player(player, FIXED_DT)
+    physics.step_player(player, FIXED_DT, SOLIDS)
     assert player.vy > first_speed > 0
     assert player.y > first_y > 100
     assert not player.grounded
@@ -34,7 +37,7 @@ def test_unsupported_player_accelerates_downward():
 
 def test_falling_speed_is_capped():
     player = Player(y=-10000, vy=MAX_FALL_SPEED - 1, grounded=False)
-    PhysicsSystem().step_player(player, FIXED_DT)
+    PhysicsSystem().step_player(player, FIXED_DT, SOLIDS)
     assert player.vy == MAX_FALL_SPEED
 
 
@@ -46,7 +49,7 @@ def test_jump_rises_falls_lands_and_stays_stable():
     positions = []
     falling = False
     for _ in range(240):
-        physics.step_player(player, FIXED_DT)
+        physics.step_player(player, FIXED_DT, SOLIDS)
         positions.append(player.y)
         falling |= player.vy > 0
         assert player.y + player.height <= GROUND_Y
@@ -58,7 +61,7 @@ def test_jump_rises_falls_lands_and_stays_stable():
 
 def test_fast_downward_crossing_lands_without_sinking():
     player = Player(y=GROUND_Y - 80, vy=MAX_FALL_SPEED, grounded=False)
-    PhysicsSystem().step_player(player, 0.1)
+    PhysicsSystem().step_player(player, 0.1, SOLIDS)
     assert player.y + player.height == GROUND_Y
     assert player.vy == 0 and player.grounded
 

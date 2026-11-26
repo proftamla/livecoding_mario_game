@@ -3,6 +3,7 @@
 import pygame
 
 from src.entities.player import Player
+from src.levels.level import Level
 from src.systems.input_frame import InputFrame
 from src.systems.input_manager import InputManager
 from src.systems.physics import PhysicsSystem
@@ -14,7 +15,7 @@ from src.ui.renderer import Renderer
 
 
 class Game:
-    """Coordinate input, player updates and rendering; levels arrive later."""
+    """Coordinate input, level-owned player updates, solid physics and rendering."""
 
     def __init__(
         self, renderer: Renderer, input_manager: InputManager | None = None
@@ -23,19 +24,23 @@ class Game:
         self.timer = FixedStepTimer()
         self.stats = LoopStats()
         self.running = False
-        self.player = Player()
+        self.level = Level.from_definition()
         self.physics = PhysicsSystem()
         self.input_manager = input_manager if input_manager is not None else InputManager()
         self.input = InputFrame()
         self.pending_jump = False
+
+    @property
+    def player(self) -> Player:
+        """Expose the level-owned player to updates and diagnostic helpers."""
+        return self.level.player
 
     def update(self, dt: float) -> None:
         """Advance the player and diagnostics by one equal simulation step."""
         if self.pending_jump:
             self.player.request_jump()
             self.pending_jump = False  # Consume once, even when airborne.
-        self.player.move_horizontal(self.input.horizontal, dt, WINDOW_SIZE[0])
-        self.physics.step_player(self.player, dt)
+        self.physics.step_player(self.player, dt, self.level.solids, self.input.horizontal)
         self.stats = LoopStats(
             frame_count=self.stats.frame_count,
             update_count=self.stats.update_count + 1,
@@ -64,7 +69,7 @@ class Game:
         """Poll events every frame and pace rendering without busy waiting."""
         self.timer = FixedStepTimer()
         self.stats = LoopStats()
-        self.player = Player()
+        self.level = Level.from_definition()
         self.input = InputFrame()
         self.pending_jump = False
         self.input_manager.reset()
@@ -84,7 +89,7 @@ class Game:
                 if not self.running:
                     break
                 self.process_frame(elapsed, clock.get_fps(), input_frame)
-                self.renderer.draw(screen, self.stats, self.player.snapshot())
+                self.renderer.draw(screen, self.stats, self.player.snapshot(), self.level.platforms)
                 pygame.display.flip()
         finally:
             self.running = False

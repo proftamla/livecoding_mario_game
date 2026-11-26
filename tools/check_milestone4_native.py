@@ -39,7 +39,7 @@ class JumpProbe(Renderer):
         self.driver = None
 
     def draw(self, screen, stats, player):
-        super().draw(screen, stats, player)
+        super().draw(screen, stats, player, platforms)
         if self.driver is None:
             self.driver = pygame.display.get_driver()
             if self.driver != 'cocoa':

@@ -1,0 +1,24 @@
+"""Immutable level blueprint, with no Pygame dependency."""
+
+from dataclasses import dataclass
+from src.entities.platform import Platform
+from src.game.config import GROUND_Y, PLAYER_SPAWN, WINDOW_SIZE
+from src.systems.geometry import AABB
+
+
+@dataclass(frozen=True)
+class LevelDefinition:
+    spawn: tuple[float, float]
+    platforms: tuple[Platform, ...]
+
+
+# Tall side solids retain the previous horizontal window boundaries in midair.
+GROUND_AND_WALLS = (
+    Platform(AABB(0, GROUND_Y, WINDOW_SIZE[0], WINDOW_SIZE[1] - GROUND_Y), "Ground"),
+    Platform(AABB(-32, -10000, 32, 20000), "Left boundary"),
+    Platform(AABB(WINDOW_SIZE[0], -10000, 32, 20000), "Right boundary"),
+)
+DEFAULT_LEVEL = LevelDefinition(PLAYER_SPAWN, GROUND_AND_WALLS + (
+    Platform(AABB(160, 326, 160, 18), "Left platform"),
+    Platform(AABB(680, 326, 160, 18), "Right platform"),
+))

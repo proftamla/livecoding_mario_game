@@ -39,4 +39,4 @@ Possible components: Game, GameState, Player, Platform, Coin, Enemy, optional Pr
 
 ## Present authorization
 
-Phases 1 and 2 approved; Milestones 1–3 confirmed. Milestone 4 (jumping and gravity) authorized on 2026-11-26. Stop for owner confirmation after verification before starting Milestone 5. Prior authorization established the local project and GitHub destination.
+Phases 1 and 2 approved; Milestones 1–4 confirmed. Milestone 5 (platforms and collision detection) authorized on 2026-11-26. Stop for owner confirmation after verification before starting Milestone 6. Prior authorization established the local project and GitHub destination.

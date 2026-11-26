@@ -1,6 +1,6 @@
 # Architecture overview
 
-Status: APPROVED design. Only Milestone 1 window setup is implemented; the remaining components are a target design.
+Status: APPROVED target architecture. Milestone 5 implements input, player motion, level surfaces and solid collisions. Remaining gameplay components are future work; see the implementation notes for current coverage.
 
 ## Style and dependency direction
 
@@ -119,3 +119,7 @@ Player is now a plain Python entity. InputManager maintains held keys from SDL k
 ## Milestone 4 refinement
 
 PhysicsSystem now applies vertical acceleration, a downward velocity cap and a scalar floor constraint. Player.request_jump requires grounded state. InputFrame carries a Space press edge and a focus-loss signal; Game retains a pending edge until one fixed update, consumes it even if airborne, and clears it on focus loss. Raised-platform geometry and CollisionManager remain Milestone 5 work. This temporary floor allows independent vertical-motion verification without implementing the next milestone early.
+
+## Milestone 5 refinement
+
+Level now owns the Player and immutable Platform surfaces built from LevelDefinition. CollisionManager resolves swept face crossings on X then Y, and PhysicsSystem handles velocity/support responses. The scalar floor special case and direct window clamp were replaced by ground/side rectangles. Initial spawn penetration is rejected; initial support is derived from geometry. Contact uses a 1e-9-pixel rounding tolerance. Coins/enemies/triggers remain later work. Earlier milestone sections are implementation history.

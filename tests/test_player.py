@@ -3,6 +3,10 @@
 import pytest
 
 from src.entities.player import Player
+from src.levels.definition import GROUND_AND_WALLS
+from src.systems.physics import PhysicsSystem
+
+SOLIDS = tuple(p.bounds for p in GROUND_AND_WALLS)
 from src.game.config import PLAYER_SPEED, WINDOW_SIZE
 from src.game.game import Game
 from src.systems.input_frame import InputFrame
@@ -13,7 +17,7 @@ from src.ui.renderer import Renderer
 def test_horizontal_motion_uses_elapsed_seconds_and_keeps_y_fixed(direction):
     player = Player()
     x, y = player.x, player.y
-    player.move_horizontal(direction, 0.5, WINDOW_SIZE[0])
+    PhysicsSystem().step_player(player, 0.5, SOLIDS, direction)
     assert player.x == pytest.approx(x + direction * PLAYER_SPEED * 0.5)
     assert player.y == y
     assert player.vx == direction * PLAYER_SPEED
@@ -21,9 +25,9 @@ def test_horizontal_motion_uses_elapsed_seconds_and_keeps_y_fixed(direction):
 
 def test_release_stops_movement_without_coasting():
     player = Player()
-    player.move_horizontal(1, 0.1, WINDOW_SIZE[0])
+    PhysicsSystem().step_player(player, 0.1, SOLIDS, 1)
     x = player.x
-    player.move_horizontal(0, 0.5, WINDOW_SIZE[0])
+    PhysicsSystem().step_player(player, 0.5, SOLIDS, 0)
     assert player.x == x
     assert player.vx == 0
 
@@ -31,11 +35,11 @@ def test_release_stops_movement_without_coasting():
 @pytest.mark.parametrize('direction', [-1, 1])
 def test_entire_body_stays_inside_boundary_and_can_move_away(direction):
     player = Player()
-    player.move_horizontal(direction, 10, WINDOW_SIZE[0])
+    PhysicsSystem().step_player(player, 10, SOLIDS, direction)
     assert player.x == (0 if direction == -1 else WINDOW_SIZE[0] - player.width)
     assert player.vx == 0
     boundary = player.x
-    player.move_horizontal(-direction, 0.1, WINDOW_SIZE[0])
+    PhysicsSystem().step_player(player, 0.1, SOLIDS, -direction)
     assert player.x == pytest.approx(boundary - direction * PLAYER_SPEED * 0.1)
 
 

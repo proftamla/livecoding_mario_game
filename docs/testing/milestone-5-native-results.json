@@ -1,0 +1,113 @@
+{
+  "driver": "cocoa",
+  "physical_input_tested": false,
+  "fixtures_used": [
+    "head contact",
+    "rightward side contact",
+    "leftward side contact",
+    "fall onto raised platform"
+  ],
+  "clean_exit": true,
+  "stages": [
+    {
+      "stage": "warmup",
+      "x": 460.0,
+      "y": 350.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "grounded": true,
+      "input_focused": true,
+      "passed": true
+    },
+    {
+      "stage": "approach platform",
+      "x": 620.0,
+      "y": 350.0,
+      "vx": 300.0,
+      "vy": 0.0,
+      "grounded": true,
+      "input_focused": true,
+      "passed": true
+    },
+    {
+      "stage": "jump onto platform",
+      "x": 725.0,
+      "y": 270,
+      "vx": 300.0,
+      "vy": 0.0,
+      "grounded": true,
+      "input_focused": true,
+      "passed": true
+    },
+    {
+      "stage": "stable platform rest",
+      "x": 725.0,
+      "y": 270,
+      "vx": 0.0,
+      "vy": 0.0,
+      "grounded": true,
+      "input_focused": true,
+      "passed": true
+    },
+    {
+      "stage": "walk off edge",
+      "x": 637.5,
+      "y": 270.375,
+      "vx": -300.0,
+      "vy": 30.0,
+      "grounded": false,
+      "input_focused": true,
+      "passed": true
+    },
+    {
+      "stage": "fall to ground",
+      "x": 637.5,
+      "y": 350.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "grounded": true,
+      "input_focused": true,
+      "passed": true
+    },
+    {
+      "stage": "head contact",
+      "x": 720,
+      "y": 350.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "grounded": true,
+      "input_focused": true,
+      "passed": true
+    },
+    {
+      "stage": "rightward side contact",
+      "x": 640,
+      "y": 309.75,
+      "vx": 0.0,
+      "vy": 180.0,
+      "grounded": false,
+      "input_focused": true,
+      "passed": true
+    },
+    {
+      "stage": "leftward side contact",
+      "x": 840,
+      "y": 313.125,
+      "vx": 0.0,
+      "vy": 210.0,
+      "grounded": false,
+      "input_focused": true,
+      "passed": true
+    },
+    {
+      "stage": "fall onto raised platform",
+      "x": 720,
+      "y": 270,
+      "vx": 0.0,
+      "vy": 0.0,
+      "grounded": true,
+      "input_focused": true,
+      "passed": true
+    }
+  ]
+}

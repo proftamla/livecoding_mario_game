@@ -26,3 +26,7 @@ Review against the architecture and UML, then verify the relevant requirements u
 ## Implementation note — Milestone 2
 
 The timing half of this decision is implemented with FixedStepTimer: 1/120-second steps, 0.1-second input cap and 12-update budget. Game delegates timing arithmetic to this pure helper for deterministic tests. Collision detection is still future work. Rendering receives an immutable LoopStats view until a gameplay session exists.
+
+## Milestone 5 implementation
+
+Static AABB solids now use axis-separated face crossings with nearest-face selection and a 1e-9-pixel contact tolerance. This tolerance fixes fractional-coordinate resting contact without visible gaps. Initial overlap is invalid authoring data and is rejected by Level. See [collision results and defect record](../../testing/milestone-5-results.md).

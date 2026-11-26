@@ -1,6 +1,6 @@
 # Milestone 4 — Jumping and gravity
 
-Status: implemented and locally tested; awaiting owner confirmation before Milestone 5.
+Status: CONFIRMED by owner on 2026-11-26; Milestone 5 authorized.
 Date: 2026-11-26. Owner confirmed Milestone 3 and authorized jumping/gravity in chat.
 
 ## Objective and requirements
@@ -67,3 +67,7 @@ The native check expects macOS Cocoa, posts scripted SDL events and exits automa
 ## Gate
 
 50 automated tests passed. The native diagnostic rerun passed all 7 stages. Wait for owner confirmation before Milestone 5: platforms and collision detection.
+
+## Subsequent confirmation
+
+Owner requested proceeding to the next milestone after review, confirming Milestone 4 and authorizing Milestone 5. The earlier scalar-floor notes describe the historical Milestone 4 slice.

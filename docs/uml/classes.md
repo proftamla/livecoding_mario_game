@@ -60,7 +60,8 @@ classDiagram
         +bool grounded
         +int health
         +float immunity_remaining
-        +move_horizontal(direction, dt, world_width)
+        +set_horizontal(direction)
+        +AABB bounds
         +snapshot() PlayerView
         +request_jump()
         +tick_immunity(dt)
@@ -77,7 +78,7 @@ classDiagram
     }
     Player ..> PlayerView : creates snapshot
     Renderer ..> PlayerView : reads geometry
-    Game ..> Player : owns directly until Level exists
+    Game "1" *-- "1" Level : owns current level
     class AABB {
         +float x
         +float y
@@ -108,24 +109,24 @@ classDiagram
     }
     class LevelDefinition {
         +tuple spawn
-        +tuple solid_definitions
+        +tuple platforms
         +tuple coin_definitions
         +tuple enemy_definitions
-        +build() Level
     }
     class Level {
-        +AABB world_bounds
+        +tuple platforms
+        +tuple solids
         +from_definition(definition) Level
     }
     class PhysicsSystem {
-        +step_player(player, dt)
+        +step_player(player, dt, solids, horizontal)
     }
     class CollisionManager {
         +move_and_resolve(body, solids, axis, delta)
         +overlaps(a, b) bool
     }
     class Renderer {
-        +draw(surface, session)
+        +draw(surface, stats, player, platforms)
     }
     class UI {
         +draw(surface, score, health, state)
@@ -143,7 +144,7 @@ classDiagram
     Level "1" *-- "0..*" Coin
     Level "1" *-- "1..*" Enemy
     Level "1" *-- "1" Goal
-    LevelDefinition ..> Level : creates fresh instances
+    Level ..> LevelDefinition : reads immutable blueprint
     Game --> PhysicsSystem : current vertical update
     GameSession --> PhysicsSystem
     GameSession --> CollisionManager : trigger queries
@@ -159,4 +160,4 @@ classDiagram
 
 Filled diamonds indicate exclusive runtime ownership. Open diamonds indicate injected adapters whose lifecycle is managed by the application. Dashed arrows indicate use/creation. No inheritance is proposed: static geometry is shared through AABB composition, not an artificial entity base class. Attributes shown are the important design fields, not exhaustive implementation signatures.
 
-Implementation status after Milestone 4: window lifecycle, timing, Player movement/jump, InputManager, InputFrame and PhysicsSystem vertical motion are implemented. PlayerView carries immutable X/Y/velocity/grounded state. Game owns the Player directly until Level exists. Renderer currently accepts surface, LoopStats and PlayerView. Health, restart input, GameSession, raised platforms, general collisions and other later features remain target design. PhysicsSystem's current two-argument method uses a scalar floor; later solid geometry will refine that interface.
+Implementation status after Milestone 5: LevelDefinition, Level, Platform, AABB and CollisionManager now exist alongside input, timing and Player motion. Level owns the player and shares immutable surface data from its blueprint. PhysicsSystem resolves X/gravity/Y against explicit solids; Renderer accepts surface, LoopStats, PlayerView and platform geometry. GameSession, coins, score, enemies, health and terminal/restart behavior remain target design. Platform rendering reads the same bounds used by collision detection.

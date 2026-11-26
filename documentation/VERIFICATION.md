@@ -16,3 +16,13 @@ Verified in the local in-app browser:
 JavaScript syntax, HTTP asset/document responses, local source consistency and Git whitespace checks are checked separately before delivery. Automated game tests have not been executed; no game exists yet.
 
 Limitations: no cross-browser compatibility claim or assistive-technology certification. Project status explanations on the overview are editorial summaries and should be updated when phase approval changes. Source documents are read fresh by Refresh documentation.
+
+## Portrait viewer update
+
+- Checked the narrow 9:16 viewport configuration (432 × 768).
+- All 9 gallery diagrams render without error panels, with the use case view first.
+- All 9 content viewing frames report a width/height ratio of 0.563 (9/16 rounded), with no horizontal page overflow.
+- Readable size reports 100%; zoom in reports 125%; Fit width recalculates the available width.
+- Focus view opens with independent controls and closes correctly.
+- Dedicated use case navigation and collapsible mobile navigation work.
+- Full diagram content is retained; wide class/sequence diagrams require internal scrolling at readable scale.

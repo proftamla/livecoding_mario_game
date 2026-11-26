@@ -20,7 +20,7 @@ The initial dependency installation needs internet access. Once installed, the w
 - Start with the overview and reading guide.
 - Search document contents using a phrase or requirement ID such as FR-010.
 - Open requirements tables and use the section links to navigate long documents.
-- Explore all nine UML diagrams with plain-language explanations, source disclosure and an enlarged scrollable view. Escape closes the enlarged view.
+- Explore all nine UML diagrams with plain-language explanations, source disclosure and a 9:16 portrait viewer with fit-width, readable-size, zoom and focus controls. Escape closes the enlarged view.
 - Read the six design decisions and the glossary.
 - Edit Markdown in VS Code, save, then click Refresh documentation. Website files are reloaded by refreshing the browser.
 
@@ -40,3 +40,11 @@ No website hosting, external authentication, analytics, or public deployment has
 ## Review verification
 
 See [verification notes](VERIFICATION.md). Screenshots are review evidence, not screenshots of a playable game.
+
+## Portrait UML review
+
+The UML gallery begins with the use case view and provides jump links for each diagram. A dedicated Use case diagram link is also available in the navigation.
+
+Each viewer uses a 9:16 portrait frame. Fit width shows the overall diagram; Readable size displays its natural label size; + and − adjust zoom. Large diagrams retain their full content and can be scrolled inside the frame. Focus view provides the same controls in a dialog. On narrow screens, Browse documentation expands or collapses navigation.
+
+The complete Mermaid models remain in the original Markdown files. Portrait framing changes presentation without removing relationships from the models.

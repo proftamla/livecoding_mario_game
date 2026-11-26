@@ -21,6 +21,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         allowed = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/style.css": "style.css"}
         file = SITE / allowed[path] if path in allowed else None
+        if path == "/media/milestone-1-window.png":
+            file = ROOT / "docs/screenshots/milestone-1-window.png"
         if path.startswith("/vendor/"):
             candidate = (SITE / "node_modules" / path[len("/vendor/"):]).resolve()
             if candidate.is_relative_to(SITE / "node_modules") and candidate.suffix in {".js", ".mjs", ".css", ".woff", ".woff2"}:

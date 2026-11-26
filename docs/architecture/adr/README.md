@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-All decisions are proposed until Phase 2 is approved.
+All six decisions were accepted with Phase 2 approval on 2026-11-26. Implementation proceeds incrementally.
 
 - [ADR-001: Use Pygame for desktop presentation](001-use-pygame.md)
 - [ADR-002: Use a small modular architecture](002-modular-architecture.md)

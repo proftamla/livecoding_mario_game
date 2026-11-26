@@ -1,6 +1,6 @@
 # ADR-006: Use immutable level definitions and central configuration
 
-Status: Proposed — pending Phase 2 approval.
+Status: Accepted with Phase 2 approval on 2026-11-26.
 Date: 2026-11-26.
 
 ## Context

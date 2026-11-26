@@ -1,7 +1,7 @@
 # Phase 2 — Architecture and design review
 
-Status: DRAFT — awaiting project-owner approval. Date: 2026-11-26.
-Phase 1 is approved; no game implementation has started.
+Status: APPROVED by project owner on 2026-11-26.
+Phases 1 and 2 are approved; Milestone 1 implements the initial window slice.
 
 ## Deliverables
 
@@ -18,4 +18,4 @@ Phase 1 is approved; no game implementation has started.
 - Every Must functional requirement mapped to planned checks.
 - Projectiles excluded; environment versions, OS scope, hardware and dimensions remain setup decisions.
 
-Approval record: NOT APPROVED. Stop for explicit Phase 2 approval before implementing Milestone 1. No application code, dependencies or debug configuration have been created.
+Approval record: APPROVED on 2026-11-26. Owner authorized Milestone 1 only. The original gate text below is retained for historical context. Milestone 1 is implemented and checked. Stop for owner confirmation before Milestone 2.

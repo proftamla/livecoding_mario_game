@@ -1,6 +1,6 @@
 # Architecture overview
 
-Status: proposed; all modules and methods below are designs, not existing code.
+Status: APPROVED design. Only Milestone 1 window setup is implemented; the remaining components are a target design.
 
 ## Style and dependency direction
 

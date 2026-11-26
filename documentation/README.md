@@ -24,7 +24,7 @@ The initial dependency installation needs internet access. Once installed, the w
 - Read the six design decisions and the glossary.
 - Edit Markdown in VS Code, save, then click Refresh documentation. Website files are reloaded by refreshing the browser.
 
-Phase 1 is approved. Phase 2 is proposed and awaiting explicit approval. Game implementation and execution of game test cases have not started. This documentation website does not change those gates.
+Phase 1 is approved. Phase 2 is approved. Milestone 1 implements a static Pygame window; four lifecycle checks have passed. Milestone 2 awaits owner confirmation. This documentation website does not change those gates.
 
 ## Files and dependencies
 
@@ -39,7 +39,7 @@ No website hosting, external authentication, analytics, or public deployment has
 
 ## Review verification
 
-See [verification notes](VERIFICATION.md). Screenshots are review evidence, not screenshots of a playable game.
+See [verification notes](VERIFICATION.md). The Milestone 1 screenshot shows a static Pygame window; it is not a playable game yet.
 
 ## Portrait UML review
 

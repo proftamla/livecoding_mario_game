@@ -39,4 +39,4 @@ Possible components: Game, GameState, Player, Platform, Coin, Enemy, optional Pr
 
 ## Present authorization
 
-Phase 1 approved by the owner on 2026-11-26. Phase 2 architecture, Mermaid UML and design decisions authorized and documented. Stop for explicit Phase 2 approval before implementation. Prior authorization established the local project and GitHub destination. Each implementation increment still requires confirmation before the next.
+Phase 1 and Phase 2 approved by the owner on 2026-11-26. Milestone 1 (project setup and the Pygame window) is authorized. Stop for owner confirmation after its verification before starting Milestone 2. Prior authorization established the local project and GitHub destination.

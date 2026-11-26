@@ -128,7 +128,7 @@ Approval covers the documented MVP: desktop execution, one level, 3 health point
 
 Environment details still require verification before implementation: target OS support, performance reference hardware, window dimensions, and Python/Pygame versions. The local machine is macOS; no additional OS support is claimed.
 
-Phase 2 is authorized. Phase 3 implementation is not yet approved.
+Phase 2 was subsequently approved on 2026-11-26. Milestone 1 implementation is authorized; confirmation is required before Milestone 2.
 
 ## 12. Test and defect records
 

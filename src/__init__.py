@@ -1,0 +1,1 @@
+"""Platform adventure application package."""

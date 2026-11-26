@@ -1,6 +1,6 @@
 # ADR-005: Use explicit states and replace the run on restart
 
-Status: Proposed — pending Phase 2 approval.
+Status: Accepted with Phase 2 approval on 2026-11-26.
 Date: 2026-11-26.
 
 ## Context

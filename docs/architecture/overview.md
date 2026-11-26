@@ -1,8 +1,8 @@
 # Phase 2 — Architecture and design
 
-Status: PROPOSED — awaiting owner approval. Date: 2026-11-26.
+Status: APPROVED by project owner on 2026-11-26.
 Prerequisite: [approved Phase 1](../requirements/phase-1-requirements.md).
-This phase contains design documentation only; no application code or dependencies have been created.
+Phase 2 design was approved. Milestone 1 now implements the initial window slice; remaining design elements are future work.
 
 ## Deliverables
 
@@ -20,4 +20,4 @@ This phase contains design documentation only; no application code or dependenci
 - MVP excludes projectiles; no optional behavior is implemented early.
 - Environment versions, reference hardware and supported OS are verified in Milestone 1 before implementation proceeds.
 
-Approval record: NOT APPROVED. Stop here for review. After explicit approval, implement only Milestone 1 (environment setup and game window), verify it, and wait for confirmation before Milestone 2.
+Approval record: APPROVED on 2026-11-26. Owner authorized Milestone 1 only. The original gate text below is retained for historical context. Milestone 1 is implemented and checked. Stop for owner confirmation before Milestone 2.

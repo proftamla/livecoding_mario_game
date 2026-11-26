@@ -15,6 +15,17 @@ Phase 1 was approved on 2026-11-26. Phase 2 architecture and UML are documented 
 - [Development workflow](docs/development-workflow.md)
 - Repository: https://github.com/proftamla/livecoding_mario_game
 
+## Internal documentation website
+
+For a readable handbook with searchable requirements, plain-language explanations and rendered UML, see [website instructions](documentation/README.md).
+
+```sh
+npm ci --prefix documentation
+python3 documentation/serve.py
+```
+
+Open http://127.0.0.1:8765. This runs the documentation viewer; game implementation still awaits Phase 2 approval.
+
 ## Technology
 
 Python, Pygame, Visual Studio Code, Git, GitHub. The execution target is a local desktop window, not a browser or localhost server.

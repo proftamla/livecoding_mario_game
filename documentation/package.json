@@ -1,0 +1,8 @@
+{
+  "name": "platform-adventure-documentation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local documentation viewer; separate from the game runtime",
+  "scripts": {"start": "python3 serve.py"},
+  "dependencies": {"dompurify": "3.2.7", "marked": "15.0.12", "mermaid": "11.12.0"}
+}

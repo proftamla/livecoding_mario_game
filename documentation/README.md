@@ -1,0 +1,42 @@
+# Internal documentation website
+
+A local, read-only handbook for managers, requirements engineers and the project team. It reads the repository README and `docs/**/*.md` directly; requirements and diagrams are not copied into another content store.
+
+## Start from the repository root
+
+Prerequisites: Python 3.9 or newer, Node.js 18 or newer and npm for installing the website libraries. These are documentation tooling requirements, not the eventual game’s runtime requirements.
+
+```sh
+npm ci --prefix documentation
+python3 documentation/serve.py
+```
+
+Open http://127.0.0.1:8765 in a browser. Stop the server with Ctrl+C in its terminal. If the port is occupied, use `python3 documentation/serve.py --port 8766` and open that port instead.
+
+The initial dependency installation needs internet access. Once installed, the website uses local libraries and requires no external service, account or internet connection. No build step, Python package installation, or Pygame installation is needed.
+
+## Read and review
+
+- Start with the overview and reading guide.
+- Search document contents using a phrase or requirement ID such as FR-010.
+- Open requirements tables and use the section links to navigate long documents.
+- Explore all nine UML diagrams with plain-language explanations, source disclosure and an enlarged scrollable view. Escape closes the enlarged view.
+- Read the six design decisions and the glossary.
+- Edit Markdown in VS Code, save, then click Refresh documentation. Website files are reloaded by refreshing the browser.
+
+Phase 1 is approved. Phase 2 is proposed and awaiting explicit approval. Game implementation and execution of game test cases have not started. This documentation website does not change those gates.
+
+## Files and dependencies
+
+- `serve.py`: Python standard-library server, bound only to 127.0.0.1; exposes document JSON and explicitly allowed website/vendor assets. It does not expose the repository root or Git files.
+- `index.html`, `style.css`, `app.js`: browser interface, navigation, search and diagram rendering.
+- `package.json`, `package-lock.json`: pinned local Mermaid, Marked and DOMPurify dependencies. Marked renders Markdown; DOMPurify sanitizes it; Mermaid renders SVG diagrams in strict mode.
+- `node_modules/`: generated dependencies, ignored by Git.
+
+Reference documentation: [Mermaid usage](https://mermaid.js.org/config/usage.html), [Marked documentation](https://marked.js.org/using_advanced).
+
+No website hosting, external authentication, analytics, or public deployment has been added. The repository’s public GitHub destination is independent of this local-only website review.
+
+## Review verification
+
+See [verification notes](VERIFICATION.md). Screenshots are review evidence, not screenshots of a playable game.

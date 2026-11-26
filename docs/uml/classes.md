@@ -7,7 +7,7 @@ classDiagram
         +FixedStepTimer timer
         +LoopStats stats
         +run()
-        +process_frame(elapsed, fps)
+        +process_frame(elapsed, fps, input_frame)
         +update(dt)
         +restart()
         +shutdown()
@@ -39,6 +39,7 @@ classDiagram
     }
     class InputManager {
         +poll() InputFrame
+        +reset()
         +clear_edges()
     }
     class InputFrame {
@@ -50,15 +51,30 @@ classDiagram
     class Player {
         +float x
         +float y
+        +int width
+        +int height
+        +float speed
         +float vx
         +float vy
         +bool grounded
         +int health
         +float immunity_remaining
+        +move_horizontal(direction, dt, world_width)
+        +snapshot() PlayerView
         +request_jump()
         +tick_immunity(dt)
         +respawn(spawn)
     }
+    class PlayerView {
+        +float x
+        +float y
+        +int width
+        +int height
+        +float vx
+    }
+    Player ..> PlayerView : creates snapshot
+    Renderer ..> PlayerView : reads geometry
+    Game ..> Player : owns directly until Level exists
     class AABB {
         +float x
         +float y
@@ -140,3 +156,5 @@ classDiagram
 Filled diamonds indicate exclusive runtime ownership. Open diamonds indicate injected adapters whose lifecycle is managed by the application. Dashed arrows indicate use/creation. No inheritance is proposed: static geometry is shared through AABB composition, not an artificial entity base class. Attributes shown are the important design fields, not exhaustive implementation signatures.
 
 Milestone 2 refinement: FixedStepTimer and LoopStats are implemented. GameSession, Player and other gameplay classes remain target design. Renderer currently accepts LoopStats; its session view is future work. No player behavior is introduced by the loop.
+
+Milestone 3: Player horizontal movement, InputManager.poll/reset and InputFrame horizontal/quit fields now exist. PlayerView carries immutable geometry to Renderer. Jump/restart input edges, vertical motion, health and Level remain future work. Renderer currently accepts surface, LoopStats and PlayerView; the session rendering view is still target design.

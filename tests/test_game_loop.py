@@ -29,9 +29,9 @@ def test_frames_are_paced_and_quit_prevents_further_update_or_render(monkeypatch
     renderer = Renderer()
     draw = renderer.draw
 
-    def record_draw(screen, stats):
+    def record_draw(screen, stats, player):
         operations.append(("draw", stats.frame_count, stats.update_count))
-        draw(screen, stats)
+        draw(screen, stats, player)
 
     monkeypatch.setattr(renderer, "draw", record_draw)
     game = Game(renderer)
@@ -43,3 +43,38 @@ def test_frames_are_paced_and_quit_prevents_further_update_or_render(monkeypatch
     assert game.stats.update_count == 3
     assert not game.running
     assert not pygame.display.get_init()
+
+
+def test_keyboard_drives_player_and_release_stops_before_quit(monkeypatch):
+    from src.game.config import PLAYER_SPAWN, PLAYER_SPEED
+
+    class Clock:
+        def tick(self, target):
+            return 100
+
+        def get_fps(self):
+            return 10.0
+
+    frames = iter([
+        [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RIGHT)],
+        [pygame.event.Event(pygame.KEYUP, key=pygame.K_RIGHT)],
+        [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_LEFT), pygame.event.Event(pygame.QUIT)],
+    ])
+    monkeypatch.setattr(pygame.time, 'Clock', Clock)
+    monkeypatch.setattr(pygame.event, 'get', lambda: next(frames))
+    renderer = Renderer()
+    draw = renderer.draw
+    positions = []
+
+    def observe(screen, stats, player):
+        positions.append((player.x, player.vx))
+        draw(screen, stats, player)
+
+    monkeypatch.setattr(renderer, 'draw', observe)
+    game = Game(renderer)
+    game.run()
+    expected_x = PLAYER_SPAWN[0] + PLAYER_SPEED * 0.1
+    assert len(positions) == 2
+    assert positions[0] == (expected_x, PLAYER_SPEED)
+    assert positions[1] == (expected_x, 0)
+    assert game.player.x == expected_x

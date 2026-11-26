@@ -1,6 +1,6 @@
 # Milestone 2 — The timed game loop
 
-Status: implemented and locally tested; awaiting owner confirmation before Milestone 3.
+Status: CONFIRMED by owner on 2026-11-26; Milestone 3 authorized.
 Date: 2026-11-26. Owner confirmed Milestone 1 and authorized this milestone in chat.
 
 ## Objective and scope
@@ -72,3 +72,7 @@ See [Milestone 2 verification](../testing/milestone-2-results.md). Milestone 1 i
 ## Verification outcome and gate
 
 All 14 automated tests passed. The 60-second Cocoa run averaged 59.34 FPS on this diagnostic screen; native queued QUIT and Escape released resources correctly. Physical input and interactive breakpoint stepping remain manual review checks. See [full results](../testing/milestone-2-results.md) and the rendered-screen evidence. Stop for owner confirmation before Milestone 3.
+
+## Subsequent owner confirmation
+
+Milestone 2 was confirmed on 2026-11-26. Its original review gate above is historical. Current gate: confirm Milestone 3 before Milestone 4.

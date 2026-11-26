@@ -24,7 +24,7 @@ The initial dependency installation needs internet access. Once installed, the w
 - Read the six design decisions and the glossary.
 - Edit Markdown in VS Code, save, then click Refresh documentation. Website files are reloaded by refreshing the browser.
 
-Phase 1 is approved. Phase 2 is approved. Milestone 1 implements a static Pygame window; four lifecycle checks have passed. Milestone 1 is confirmed. Milestone 2 implements the timed loop and awaits confirmation before Milestone 3. This documentation website does not change those gates.
+Phases 1 and 2 are approved; Milestones 1 and 2 confirmed. Milestone 3 implements player controls and awaits confirmation before Milestone 4. Current test evidence is linked below.
 
 ## Files and dependencies
 
@@ -48,3 +48,7 @@ The UML gallery begins with the use case view and provides jump links for each d
 Each viewer uses a 9:16 portrait frame. Fit width shows the overall diagram; Readable size displays its natural label size; + and − adjust zoom. Large diagrams retain their full content and can be scrolled inside the frame. Focus view provides the same controls in a dialog. On narrow screens, Browse documentation expands or collapses navigation.
 
 The complete Mermaid models remain in the original Markdown files. Portrait framing changes presentation without removing relationships from the models.
+
+## Current milestone
+
+Milestones 1 and 2 confirmed. Milestone 3 implements horizontal player controls and awaits confirmation before Milestone 4. Current evidence: [Milestone 3 results](../docs/testing/milestone-3-results.md). Earlier milestone descriptions above are historical.

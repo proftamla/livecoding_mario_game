@@ -111,3 +111,7 @@ No disk persistence or high-score storage is required. Resource setup/cleanup be
 ## Milestone 2 refinement
 
 Game delegates fixed-step accumulation to FixedStepTimer (`src/game/timing.py`). A frozen LoopStats record (`src/game/loop_stats.py`) conveys diagnostic state to Renderer. Game.update is the future gameplay hook; it currently advances diagnostics only. No new dependency or gameplay subsystem is introduced. See [implementation details](../implementation/milestone-2.md).
+
+## Milestone 3 refinement
+
+Player is now a plain Python entity. InputManager maintains held keys from SDL key-down/up events, clears them on focus changes and emits immutable InputFrame data. PlayerView is an immutable render snapshot. Game temporarily owns the Player directly; Level ownership remains the target for the later level milestone. The renderer reads snapshots, not mutable input state. This slice implements only horizontal movement and window-edge clamping, not physics/platform collisions.

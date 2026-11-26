@@ -18,4 +18,4 @@ Phases 1 and 2 are approved; Milestones 1 and 2 implement the window and timing 
 - Every Must functional requirement mapped to planned checks.
 - Projectiles excluded; environment versions, OS scope, hardware and dimensions remain setup decisions.
 
-Approval record: APPROVED on 2026-11-26. Milestone 1 subsequently confirmed. Milestone 2 implements the timed loop and awaits confirmation before Milestone 3. See [the current implementation notes](../implementation/milestone-2.md).
+Approval record: APPROVED on 2026-11-26. Milestones 1 and 2 subsequently confirmed. Milestone 3 adds player and keyboard controls; await confirmation before Milestone 4. See [implementation notes](../implementation/milestone-3.md).

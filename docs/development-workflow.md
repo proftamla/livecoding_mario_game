@@ -39,4 +39,4 @@ Possible components: Game, GameState, Player, Platform, Coin, Enemy, optional Pr
 
 ## Present authorization
 
-Phases 1 and 2 approved; Milestone 1 confirmed on 2026-11-26. Milestone 2 (the timed game loop) is authorized. Stop for owner confirmation after its verification before starting Milestone 3. Prior authorization established the local project and GitHub destination.
+Phases 1 and 2 approved; Milestones 1 and 2 confirmed. Milestone 3 (player and keyboard controls) is authorized on 2026-11-26. Stop for owner confirmation after its verification before starting Milestone 4. Prior authorization established the local project and GitHub destination.

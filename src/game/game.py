@@ -2,6 +2,10 @@
 
 import pygame
 
+from src.entities.player import Player
+from src.systems.input_frame import InputFrame
+from src.systems.input_manager import InputManager
+
 from src.game.config import FIXED_DT, TARGET_FPS, WINDOW_SIZE, WINDOW_TITLE
 from src.game.loop_stats import LoopStats
 from src.game.timing import FixedStepTimer
@@ -9,16 +13,22 @@ from src.ui.renderer import Renderer
 
 
 class Game:
-    """Run the application; player and level behavior arrive in later milestones."""
+    """Coordinate input, player updates and rendering; levels arrive later."""
 
-    def __init__(self, renderer: Renderer) -> None:
+    def __init__(
+        self, renderer: Renderer, input_manager: InputManager | None = None
+    ) -> None:
         self.renderer = renderer
         self.timer = FixedStepTimer()
         self.stats = LoopStats()
         self.running = False
+        self.player = Player()
+        self.input_manager = input_manager if input_manager is not None else InputManager()
+        self.input = InputFrame()
 
     def update(self, dt: float) -> None:
-        """Advance the diagnostic simulation clock, ready for future game rules."""
+        """Advance the player and diagnostics by one equal simulation step."""
+        self.player.move_horizontal(self.input.horizontal, dt, WINDOW_SIZE[0])
         self.stats = LoopStats(
             frame_count=self.stats.frame_count,
             update_count=self.stats.update_count + 1,
@@ -26,8 +36,12 @@ class Game:
             fps=self.stats.fps,
         )
 
-    def process_frame(self, elapsed: float, fps: float = 0.0) -> None:
+    def process_frame(
+        self, elapsed: float, fps: float = 0.0, input_frame: InputFrame | None = None
+    ) -> None:
         """Advance updates separately from drawing; elapsed is measured in seconds."""
+        if input_frame is not None:
+            self.input = input_frame
         self.timer.advance(elapsed, self.update)
         self.stats = LoopStats(
             frame_count=self.stats.frame_count + 1,
@@ -40,6 +54,9 @@ class Game:
         """Poll events every frame and pace rendering without busy waiting."""
         self.timer = FixedStepTimer()
         self.stats = LoopStats()
+        self.player = Player()
+        self.input = InputFrame()
+        self.input_manager.reset()
         try:
             pygame.display.init()
             pygame.font.init()
@@ -49,16 +66,14 @@ class Game:
             self.running = True
             while self.running:
                 elapsed = clock.tick(TARGET_FPS) / 1000.0
-                for event in pygame.event.get():
-                    if event.type == pygame.QUIT or (
-                        event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
-                    ):
-                        self.running = False
+                input_frame = self.input_manager.poll()
+                if input_frame.quit_requested:
+                    self.running = False
                 # Quit takes priority: no update or drawing after an exit request.
                 if not self.running:
                     break
-                self.process_frame(elapsed, clock.get_fps())
-                self.renderer.draw(screen, self.stats)
+                self.process_frame(elapsed, clock.get_fps(), input_frame)
+                self.renderer.draw(screen, self.stats, self.player.snapshot())
                 pygame.display.flip()
         finally:
             self.running = False

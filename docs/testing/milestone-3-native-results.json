@@ -1,0 +1,87 @@
+{
+  "driver": "cocoa",
+  "clean_exit": true,
+  "physical_input_tested": false,
+  "stages": [
+    {
+      "stage": "warmup",
+      "start_x": 460.0,
+      "end_x": 460.0,
+      "delta_x": 0.0,
+      "y": 350.0,
+      "passed": true
+    },
+    {
+      "stage": "right arrow",
+      "start_x": 460.0,
+      "end_x": 580.0,
+      "delta_x": 120.0,
+      "y": 350.0,
+      "passed": true
+    },
+    {
+      "stage": "opposite keys",
+      "start_x": 580.0,
+      "end_x": 580.0,
+      "delta_x": 0.0,
+      "y": 350.0,
+      "passed": true
+    },
+    {
+      "stage": "left arrow remains",
+      "start_x": 580.0,
+      "end_x": 457.5,
+      "delta_x": -122.5,
+      "y": 350.0,
+      "passed": true
+    },
+    {
+      "stage": "release",
+      "start_x": 457.5,
+      "end_x": 457.5,
+      "delta_x": 0.0,
+      "y": 350.0,
+      "passed": true
+    },
+    {
+      "stage": "D alias",
+      "start_x": 457.5,
+      "end_x": 532.5,
+      "delta_x": 75.0,
+      "y": 350.0,
+      "passed": true
+    },
+    {
+      "stage": "focus loss",
+      "start_x": 532.5,
+      "end_x": 532.5,
+      "delta_x": 0.0,
+      "y": 350.0,
+      "passed": true
+    },
+    {
+      "stage": "A alias after focus gain",
+      "start_x": 532.5,
+      "end_x": 457.5,
+      "delta_x": -75.0,
+      "y": 350.0,
+      "passed": true
+    },
+    {
+      "stage": "right boundary",
+      "start_x": 457.5,
+      "end_x": 920,
+      "delta_x": 462.5,
+      "y": 350.0,
+      "passed": true
+    },
+    {
+      "stage": "left boundary",
+      "start_x": 920,
+      "end_x": 0.0,
+      "delta_x": -920.0,
+      "y": 350.0,
+      "passed": true
+    }
+  ]
+}

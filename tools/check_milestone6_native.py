@@ -10,6 +10,7 @@ from src.ui.renderer import Renderer
 
 class CoinProbe(Renderer):
     def __init__(self):
+        super().__init__()
         self.game = None
         self.stage = 0
         self.started = monotonic()

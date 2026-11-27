@@ -22,6 +22,7 @@ def key(kind, code):
 
 class JumpProbe(Renderer):
     def __init__(self, manager):
+        super().__init__()
         self.manager = manager
         self.stages = [
             ('grounded warmup', 0.2, [], 'grounded'),

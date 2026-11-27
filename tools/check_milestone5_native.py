@@ -25,6 +25,7 @@ class PlatformProbe(Renderer):
     ]
 
     def __init__(self, manager):
+        super().__init__()
         self.manager = manager
         self.game = None
         self.index = -1

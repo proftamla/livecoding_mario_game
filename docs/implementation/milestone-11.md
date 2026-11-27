@@ -39,3 +39,7 @@ Teach Player.facing, InputFrame.fire_pressed, Game.pending_fire, ProjectileSyste
 Implementation uses immutable AABB snapshots for drawing, mutable Projectile instances for motion/lifetime, and Level tuples for ownership. Horizontal sweeps compare against current post-patrol enemy positions; this is not a general continuous two-body physics engine. The authored enemy speed is 90 pixels/second and moves 0.75 pixels per fixed update. No rendering code changes game state and no extra dependencies were added.
 
 [Verification results](../testing/milestone-11-results.md). Await confirmation before Milestone 12: UI improvements and game polish.
+
+## Owner review
+
+Milestone 11 confirmed on 2026-11-27; Milestone 12 authorized. Previous status above is historical.

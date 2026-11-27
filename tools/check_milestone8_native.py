@@ -10,6 +10,7 @@ from src.ui.renderer import Renderer
 
 class HealthProbe(Renderer):
     def __init__(self):
+        super().__init__()
         self.stage = 0
         self.started = monotonic()
         self.results = []

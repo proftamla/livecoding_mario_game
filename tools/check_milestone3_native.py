@@ -22,6 +22,7 @@ def key(event_type, code):
 
 class KeyboardProbe(Renderer):
     def __init__(self):
+        super().__init__()
         self.stages = [
             ('warmup', 0.2, [], 'still'),
             ('right arrow', 0.4, [key(pygame.KEYDOWN, pygame.K_RIGHT)], 'right'),

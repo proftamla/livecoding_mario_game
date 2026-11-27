@@ -10,3 +10,5 @@ All six decisions were accepted with Phase 2 approval on 2026-11-26. Implementat
 - [ADR-006: Use immutable level definitions and central configuration](006-level-data-and-configuration.md)
 
 - [ADR-007: Incremental run-state ownership](007-run-state-ownership.md) — implemented in Milestone 9; owner review pending.
+
+- [ADR-008: Original artwork and cached presentation](008-artwork-and-presentation.md) — Milestone 12, owner review pending.

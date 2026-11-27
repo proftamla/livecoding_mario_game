@@ -285,3 +285,31 @@ classDiagram
 ```
 
 Milestone 11 explicitly extends the original MVP. Shots/cooldown are Level-owned, frozen by the common terminal guard and reset with fresh Level construction. Enemy defeat awards no score. Older projectile exclusions are historical.
+
+## Milestone 12 presentation
+
+```mermaid
+classDiagram
+    class Renderer {
+        +draw(scene values)
+    }
+    class GameArt {
+        +background
+        +hero
+        +enemies
+        +fonts
+        +terrain(screen, platforms)
+        +player(screen, snapshot, seconds)
+        +enemy(screen, snapshot, seconds)
+    }
+    class HUD {
+        +draw(screen, art, player, score, coins, state)
+    }
+    Renderer "1" *-- "1" GameArt : cached per display
+    Renderer "1" *-- "1" HUD
+    GameArt ..> PlayerView : reads poses and facing
+    HUD ..> PlayerView : reads health and immunity
+    Renderer ..> LoopStats : animation simulation time
+```
+
+Current presentation is implemented with original local PNGs and code-drawn terrain/UI. It reads immutable views; gameplay geometry and state ownership remain unchanged. Previous statuses are historical.

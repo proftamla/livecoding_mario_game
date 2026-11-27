@@ -9,6 +9,7 @@ from src.ui.renderer import Renderer
 
 class EnemyProbe(Renderer):
     def __init__(self):
+        super().__init__()
         self.started = monotonic()
         self.results = []
         self.endpoints = set()

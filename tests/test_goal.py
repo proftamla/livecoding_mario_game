@@ -122,6 +122,7 @@ def test_default_exit_reachable_alive_through_normal_movement():
 def test_real_event_loop_r_restarts_from_victory_and_exits():
     class Probe(Renderer):
         def __init__(self):
+            super().__init__()
             self.game = None
             self.states = []
 

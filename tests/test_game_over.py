@@ -142,6 +142,7 @@ def test_focus_loss_cancels_restart_and_unfocused_r_is_ignored(manager):
 def test_terminal_render_and_r_restart_use_real_event_loop(monkeypatch):
     class Probe(Renderer):
         def __init__(self):
+            super().__init__()
             self.game = None
             self.stage = 0
             self.states = []
@@ -172,6 +173,7 @@ def test_terminal_render_and_r_restart_use_real_event_loop(monkeypatch):
 def test_quit_takes_priority_over_restart_in_terminal_loop(monkeypatch):
     class Probe(Renderer):
         def __init__(self):
+            super().__init__()
             self.game = None
             self.stage = 0
 

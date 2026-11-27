@@ -171,3 +171,7 @@ Milestone 9 confirmed. FR-013 goal/victory and the remaining goal/terminal/resta
 ## Milestone 11 progress — 2026-11-27
 
 Milestone 10 confirmed; owner explicitly requested optional projectiles. FR-016 behavior/acceptance and design recorded before coding in [Milestone 11](../implementation/milestone-11.md). This extension adds shooting and enemy defeat outside the original MVP baseline. Await owner confirmation before Milestone 12. Earlier exclusions/statuses record the original baseline or earlier milestones.
+
+## Milestone 12 progress — 2026-11-27
+
+Milestone 11 confirmed; owner requested UI/game polish and real character/scenery artwork. Original generated art, animated explorer/beetle and a compact health/score HUD are implemented and tested. FR-014 presentation improved; gameplay rules unchanged. See [results](../testing/milestone-12-results.md). Stop for owner review. Full project acceptance and publication have not been declared; earlier gate entries are historical.

@@ -128,3 +128,33 @@ sequenceDiagram
         Note over Game: Ignore restart request
     end
 ```
+
+## Implemented health update — Milestone 8
+
+```mermaid
+sequenceDiagram
+    participant Game
+    participant Player
+    participant Physics
+    participant Damage as DamageSystem
+    participant Level
+    participant Renderer
+    Game->>Player: tick_immunity(dt)
+    Game->>Physics: step_player(...)
+    Game->>Level: Advance enemies
+    Game->>Damage: handle_fall(level)
+    alt Player below fall boundary
+        Damage->>Player: take_damage(bypass_immunity=True)
+        opt Health remains
+            Damage->>Player: respawn(authored spawn, support)
+        end
+        Note over Game: Skip other triggers this step
+    else No fall
+        Game->>Level: collect_coins()
+        Game->>Damage: handle_enemy_contact(level)
+        Damage->>Player: take_damage() if overlapping
+    end
+    Game->>Renderer: Draw snapshot, health and immunity
+```
+
+This sequence describes current behavior. Earlier game-over/restart sequences remain the approved target for later milestones.

@@ -1,10 +1,11 @@
 """Player data and movement rules, independent of Pygame."""
 
 from dataclasses import dataclass
+from math import isfinite
 
 from src.systems.geometry import AABB
 
-from src.game.config import JUMP_SPEED, PLAYER_SIZE, PLAYER_SPAWN, PLAYER_SPEED
+from src.game.config import JUMP_SPEED, PLAYER_SIZE, PLAYER_SPAWN, PLAYER_SPEED, MAX_HEALTH, DAMAGE_IMMUNITY_SECONDS
 
 
 @dataclass(frozen=True)
@@ -18,6 +19,8 @@ class PlayerView:
     vx: float
     vy: float
     grounded: bool
+    health: int = MAX_HEALTH
+    immunity_remaining: float = 0.0
 
 
 @dataclass
@@ -30,6 +33,8 @@ class Player:
     vx: float = 0.0
     vy: float = 0.0
     grounded: bool = True
+    health: int = MAX_HEALTH
+    immunity_remaining: float = 0.0
 
     @property
     def bounds(self) -> AABB:
@@ -47,5 +52,26 @@ class Player:
         self.grounded = False
         return True
 
+    def tick_immunity(self, dt: float) -> None:
+        if not isfinite(dt) or dt < 0:
+            raise ValueError("Immunity timestep must be finite and non-negative")
+        remaining = self.immunity_remaining - dt
+        self.immunity_remaining = 0.0 if remaining <= 1e-9 else remaining
+
+    def take_damage(self, *, bypass_immunity: bool = False) -> bool:
+        """Apply one point at most, preserving a non-negative health value."""
+        if self.health <= 0 or (self.immunity_remaining > 0 and not bypass_immunity):
+            return False
+        self.health = max(0, self.health - 1)
+        self.immunity_remaining = DAMAGE_IMMUNITY_SECONDS
+        return True
+
+    def respawn(self, spawn: tuple[float, float], grounded: bool) -> None:
+        self.x, self.y = spawn
+        self.vx = self.vy = 0.0
+        self.grounded = grounded
+        self.immunity_remaining = DAMAGE_IMMUNITY_SECONDS
+
     def snapshot(self) -> PlayerView:
-        return PlayerView(self.x, self.y, self.width, self.height, self.vx, self.vy, self.grounded)
+        return PlayerView(self.x, self.y, self.width, self.height, self.vx, self.vy, self.grounded,
+                          self.health, self.immunity_remaining)

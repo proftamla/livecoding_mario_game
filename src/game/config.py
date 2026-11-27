@@ -1,7 +1,7 @@
 """Window and timing settings; gameplay constants arrive in later milestones."""
 
 WINDOW_SIZE = (960, 540)
-WINDOW_TITLE = "Platform Adventure — Milestone 7"
+WINDOW_TITLE = "Platform Adventure — Milestone 8"
 BACKGROUND_COLOR = (20, 40, 56)
 TEXT_COLOR = (235, 244, 248)
 ACCENT_COLOR = (114, 215, 188)
@@ -21,3 +21,7 @@ JUMP_SPEED = 600.0  # Upward impulse magnitude in pixels per second.
 MAX_FALL_SPEED = 900.0
 
 COIN_POINTS = 10
+
+MAX_HEALTH = 3
+DAMAGE_IMMUNITY_SECONDS = 1.0
+FALL_Y = WINDOW_SIZE[1]  # Entire player is below the window when its top reaches this.

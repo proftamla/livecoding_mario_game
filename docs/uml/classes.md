@@ -65,6 +65,7 @@ classDiagram
         +snapshot() PlayerView
         +request_jump()
         +tick_immunity(dt)
+        +take_damage(bypass_immunity) bool
         +respawn(spawn)
     }
     class PlayerView {
@@ -75,6 +76,8 @@ classDiagram
         +float vx
         +float vy
         +bool grounded
+        +int health
+        +float immunity_remaining
     }
     Player ..> PlayerView : creates snapshot
     Renderer ..> PlayerView : reads geometry
@@ -192,3 +195,20 @@ classDiagram
 ```
 
 Milestone 7 supersedes the previous status: Enemy is implemented. EnemyDefinition is immutable and each level creates fresh mutable patrol state. EnemyView keeps drawing separate. GameSession, health, damage and terminal/restart behavior remain future work.
+
+## Milestone 8 damage responsibilities
+
+```mermaid
+classDiagram
+    class DamageSystem {
+        +handle_fall(level) bool
+        +handle_enemy_contact(level) bool
+    }
+    Game --> DamageSystem : ordered triggers
+    DamageSystem --> Level : reads entities and spawn
+    DamageSystem --> Player : damage and respawn
+    Player ..> PlayerView : health and immunity snapshot
+    Renderer ..> PlayerView : health HUD and gold cue
+```
+
+Current status after Milestone 8: health, immunity and fall recovery are implemented. GameSession, terminal states and restart remain future work. Zero-health terminal processing is deliberately deferred to Milestone 9. Previous implementation status paragraphs are historical.

@@ -22,7 +22,11 @@ GROUND_AND_WALLS = (
     Platform(AABB(-32, -10000, 32, 20000), "Left boundary"),
     Platform(AABB(WINDOW_SIZE[0], -10000, 32, 20000), "Right boundary"),
 )
-DEFAULT_LEVEL = LevelDefinition(PLAYER_SPAWN, GROUND_AND_WALLS + (
+# The leftmost 120 pixels are a fall area; custom test definitions retain
+# GROUND_AND_WALLS as a full-width floor fixture.
+DEFAULT_LEVEL = LevelDefinition(PLAYER_SPAWN, (
+    Platform(AABB(120, GROUND_Y, WINDOW_SIZE[0] - 120, WINDOW_SIZE[1] - GROUND_Y), "Ground"),
+) + GROUND_AND_WALLS[1:] + (
     Platform(AABB(160, 326, 160, 18), "Left platform"),
     Platform(AABB(680, 326, 160, 18), "Right platform"),
 ), coins=(

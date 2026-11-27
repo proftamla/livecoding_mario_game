@@ -155,3 +155,7 @@ Owner confirmed Milestone 5. FR-006 coin collection, FR-007 ten-point scoring an
 ## Milestone 7 progress — 2026-11-27
 
 Milestone 6 confirmed. FR-008 patrol implemented with automated/native evidence. Enemy damage/health remain Milestone 8. See [results](../testing/milestone-7-results.md). Await owner confirmation before Milestone 8; earlier status entries are historical.
+
+## Milestone 8 progress — 2026-11-27
+
+Milestone 7 confirmed. FR-010 health/immunity/nonlethal fall recovery and health display implemented with automated/native evidence. Game-over/restart remain Milestone 9. See [results](../testing/milestone-8-results.md). Await owner confirmation before Milestone 9. Earlier gate entries are historical.

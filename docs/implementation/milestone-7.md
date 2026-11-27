@@ -34,3 +34,7 @@ In VS Code select **Platform Adventure — Milestone 7**, then F5. Explain Enemy
 Watch the red enemy walk right, turn left, then turn right. Use A/D or arrows and Space; collect coins as before. Contact has no damage response yet, as stated in the game HUD.
 
 [Verification results](../testing/milestone-7-results.md). Await owner confirmation before Milestone 8.
+
+## Owner review
+
+Milestone 7 confirmed on 2026-11-27; Milestone 8 authorized. Original gate above is historical.

@@ -19,11 +19,12 @@ class Renderer:
         fps = f"{stats.fps:.1f}" if stats.fps else "warming up"
         lines = (
             ("PLATFORM ADVENTURE", title_font, TEXT_COLOR, 48),
-            ("Milestone 7 | Patrolling enemies", body_font, ACCENT_COLOR, 90),
+            ("Milestone 8 | Health and damage", body_font, ACCENT_COLOR, 90),
             ("Move: Left / Right or A / D   |   Space: jump   |   Escape: exit", body_font, TEXT_COLOR, 130),
             (f"Score: {score}   |   Coins remaining: {len(coins)}   |   10 points per coin", body_font, (255, 211, 94), 175),
+            (f"Health: {player.health} / 3   |   Immunity: {player.immunity_remaining:.1f}s   |   Left edge: pit", body_font, TEXT_COLOR, 210),
             (f"X: {player.x:.1f}   Y: {player.y:.1f}   Vertical speed: {player.vy:.0f}", body_font, TEXT_COLOR, 470),
-            (f"{'GROUNDED' if player.grounded else 'AIRBORNE'} | Patrol demo: contact damage comes in Milestone 8.", body_font, TEXT_COLOR, 450),
+            (f"{'GROUNDED' if player.grounded else 'AIRBORNE'} | Avoid the enemy. Game over and restart arrive in Milestone 9.", body_font, TEXT_COLOR, 450),
             (f"FPS: {fps}   Frames: {stats.frame_count}   Updates: {stats.update_count}", body_font, TEXT_COLOR, 495),
         )
         for platform in platforms:
@@ -50,7 +51,8 @@ class Renderer:
             eye_x = rect.right - 9 if enemy.direction > 0 else rect.left + 5
             pygame.draw.rect(screen, BACKGROUND_COLOR, (eye_x, rect.top + 8, 4, 6))
         body = pygame.Rect(round(player.x), round(player.y), player.width, player.height)
-        pygame.draw.rect(screen, ACCENT_COLOR, body, border_radius=4)
+        player_color = (255, 211, 94) if player.immunity_remaining > 0 else ACCENT_COLOR
+        pygame.draw.rect(screen, player_color, body, border_radius=4)
         pygame.draw.rect(screen, TEXT_COLOR, body, width=2, border_radius=4)
 
         for text, font, color, y in lines:

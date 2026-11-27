@@ -7,6 +7,7 @@ from src.levels.level import Level
 from src.systems.input_frame import InputFrame
 from src.systems.input_manager import InputManager
 from src.systems.physics import PhysicsSystem
+from src.systems.damage import DamageSystem
 
 from src.game.config import FIXED_DT, TARGET_FPS, WINDOW_SIZE, WINDOW_TITLE
 from src.game.loop_stats import LoopStats
@@ -26,6 +27,7 @@ class Game:
         self.running = False
         self.level = Level.from_definition()
         self.physics = PhysicsSystem()
+        self.damage = DamageSystem()
         self.input_manager = input_manager if input_manager is not None else InputManager()
         self.input = InputFrame()
         self.pending_jump = False
@@ -37,13 +39,16 @@ class Game:
 
     def update(self, dt: float) -> None:
         """Advance the player and diagnostics by one equal simulation step."""
+        self.player.tick_immunity(dt)
         if self.pending_jump:
             self.player.request_jump()
             self.pending_jump = False  # Consume once, even when airborne.
         self.physics.step_player(self.player, dt, self.level.solids, self.input.horizontal)
         for enemy in self.level.enemies:
             enemy.step(dt)
-        self.level.collect_coins()
+        if not self.damage.handle_fall(self.level):
+            self.level.collect_coins()
+            self.damage.handle_enemy_contact(self.level)
         self.stats = LoopStats(
             frame_count=self.stats.frame_count,
             update_count=self.stats.update_count + 1,

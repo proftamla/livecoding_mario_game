@@ -4,10 +4,12 @@ Educational Python/Pygame platform adventure developed systematically through th
 
 ## Current status
 
-Phase 1 and Phase 2 approved on 2026-11-26. **Milestones 1–6 confirmed. Milestone 7 adds a patrolling enemy; awaiting confirmation before Milestone 8.**
+Phase 1 and Phase 2 approved on 2026-11-26. **Milestones 1–7 confirmed. Milestone 8 adds health, immunity and fall recovery; awaiting confirmation before Milestone 9.**
 
-The 960×540 Pygame window now contains a placeholder player. Move with Left/Right or A/D; release to stop. Opposite keys cancel and window boundaries keep the player visible. Escape/close exits. Space jumps while grounded. Solid ground and two raised platforms support landings and block sides/undersides; walking off an edge triggers falling. Four gold coins award 10 points each, once per playthrough. The HUD shows score and coins remaining. A red enemy patrols and reverses at its endpoints; contact damage comes in Milestone 8.
+The 960×540 Pygame window now contains a placeholder player. Move with Left/Right or A/D; release to stop. Opposite keys cancel and window boundaries keep the player visible. Escape/close exits. Space jumps while grounded. Solid ground and two raised platforms support landings and block sides/undersides; walking off an edge triggers falling. Four gold coins award 10 points each, once per playthrough. The HUD shows score and coins remaining. A red enemy patrols and reverses. Start with 3 health; contact costs 1 with 1 second immunity. The leftmost 120 pixels are a pit: falls cost 1 and respawn you if health remains, preserving score and coins.
 
+- [Milestone 8 explanation](docs/implementation/milestone-8.md)
+- [Milestone 8 verification results](docs/testing/milestone-8-results.md)
 - [Milestone 7 explanation](docs/implementation/milestone-7.md)
 - [Milestone 7 verification results](docs/testing/milestone-7-results.md)
 - [Milestone 6 explanation](docs/implementation/milestone-6.md)
@@ -39,7 +41,7 @@ npm ci --prefix documentation
 python3 documentation/serve.py
 ```
 
-Open http://127.0.0.1:8765. This runs the documentation viewer; Milestone 7 awaits confirmation before Milestone 8.
+Open http://127.0.0.1:8765. This runs the documentation viewer; Milestone 8 awaits confirmation before Milestone 9.
 
 ## Technology
 
@@ -85,20 +87,20 @@ Tests use SDL's dummy display; launching the game normally uses the native deskt
 
 Open this repository folder. The Python, Python Debugger and Pylance extensions are already installed locally; recommended extensions are listed in `.vscode/extensions.json`.
 
-Use **Python: Select Interpreter** from the Command Palette if necessary and choose `.venv/bin/python`. Open `src/main.py`, choose **Platform Adventure — Milestone 7** in Run and Debug, then press **F5**. The launch configuration explicitly uses `.venv` and the repository working directory.
+Use **Python: Select Interpreter** from the Command Palette if necessary and choose `.venv/bin/python`. Open `src/main.py`, choose **Platform Adventure — Milestone 8** in Run and Debug, then press **F5**. The launch configuration explicitly uses `.venv` and the repository working directory.
 
 For debugging, click the gutter beside the `Game(Renderer()).run()` line to set a breakpoint. F5 starts/continues; F10 steps over; F11 steps into; Shift+F5 stops. Interactive breakpoint stepping is documented but not yet manually verified. The Testing panel discovers the pytest suite.
 
 ## Next step
 
-Review enemy patrol and both reversals, then collect coins. Confirm Milestone 7 before Milestone 8: lives and health.
+Review enemy damage, immunity and left-pit recovery. Confirm Milestone 8 before Milestone 9: game over and restart.
 
 ## Roadmap
 
-Requirements and architecture approved → Milestones 1–6 confirmed → Milestone 7 review → remaining incremental implementation → full QA → local execution verification → documentation completion → GitHub readiness.
+Requirements and architecture approved → Milestones 1–7 confirmed → Milestone 8 review → remaining incremental implementation → full QA → local execution verification → documentation completion → GitHub readiness.
 
 ## Known issues and screenshots
 
-No confirmed game defect from the current checks. Physical close/Escape interaction and interactive debugger stepping remain manual review checks; see the results document. Health, enemy damage, victory and restart remain future work. The fractional-contact defect found in Milestone 5 is fixed and documented in its results.
+No confirmed game defect from the current checks. Physical close/Escape interaction and interactive debugger stepping remain manual review checks; see the results document. Game over, victory and restart remain future work. At zero health this intermediate build still simulates; a lethal fall does not respawn. Exit/relaunch to start fresh. The fractional-contact defect found in Milestone 5 is fixed and documented in its results.
 
-![Milestone 7 patrolling enemy](docs/screenshots/milestone-7-enemy.png)
+![Milestone 8 health and immunity](docs/screenshots/milestone-8-health.png)

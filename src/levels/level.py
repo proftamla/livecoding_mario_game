@@ -17,6 +17,8 @@ class Level:
     coins: tuple[Coin, ...] = ()
     score: int = 0
     enemies: tuple[Enemy, ...] = ()
+    spawn: tuple[float, float] = DEFAULT_LEVEL.spawn
+    spawn_grounded: bool = True
 
     @classmethod
     def from_definition(cls, definition: LevelDefinition = DEFAULT_LEVEL) -> "Level":
@@ -31,7 +33,8 @@ class Level:
             for platform in definition.platforms
         )
         return cls(player, definition.platforms, definition.coins,
-                   enemies=tuple(Enemy.from_definition(d) for d in definition.enemies))
+                   enemies=tuple(Enemy.from_definition(d) for d in definition.enemies),
+                   spawn=definition.spawn, spawn_grounded=player.grounded)
 
     def collect_coins(self) -> int:
         """Remove overlapping coins and award points once for each removal."""

@@ -41,7 +41,7 @@ class KeyboardProbe(Renderer):
         self.driver = None
 
     def draw(self, screen, stats, player):
-        super().draw(screen, stats, player, platforms)
+        super().draw(screen, stats, player, platforms, coins, score)
         if self.driver is None:
             self.driver = pygame.display.get_driver()
             if self.driver != 'cocoa':

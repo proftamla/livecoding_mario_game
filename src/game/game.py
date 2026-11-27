@@ -41,6 +41,7 @@ class Game:
             self.player.request_jump()
             self.pending_jump = False  # Consume once, even when airborne.
         self.physics.step_player(self.player, dt, self.level.solids, self.input.horizontal)
+        self.level.collect_coins()
         self.stats = LoopStats(
             frame_count=self.stats.frame_count,
             update_count=self.stats.update_count + 1,
@@ -89,7 +90,8 @@ class Game:
                 if not self.running:
                     break
                 self.process_frame(elapsed, clock.get_fps(), input_frame)
-                self.renderer.draw(screen, self.stats, self.player.snapshot(), self.level.platforms)
+                self.renderer.draw(screen, self.stats, self.player.snapshot(), self.level.platforms,
+                                   self.level.coins, self.level.score)
                 pygame.display.flip()
         finally:
             self.running = False

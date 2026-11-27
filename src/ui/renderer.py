@@ -4,20 +4,23 @@ import pygame
 
 from src.entities.player import PlayerView
 from src.entities.platform import Platform
+from src.entities.coin import Coin
 from src.game.config import ACCENT_COLOR, BACKGROUND_COLOR, TEXT_COLOR
 from src.game.loop_stats import LoopStats
 
 
 class Renderer:
-    def draw(self, screen: pygame.Surface, stats: LoopStats, player: PlayerView, platforms: tuple[Platform, ...] = ()) -> None:
+    def draw(self, screen: pygame.Surface, stats: LoopStats, player: PlayerView, platforms: tuple[Platform, ...] = (),
+             coins: tuple[Coin, ...] = (), score: int = 0) -> None:
         screen.fill(BACKGROUND_COLOR)
         title_font = pygame.font.Font(None, 44)
         body_font = pygame.font.Font(None, 27)
         fps = f"{stats.fps:.1f}" if stats.fps else "warming up"
         lines = (
             ("PLATFORM ADVENTURE", title_font, TEXT_COLOR, 48),
-            ("Milestone 5 | Platforms and collisions", body_font, ACCENT_COLOR, 90),
+            ("Milestone 6 | Coins and score", body_font, ACCENT_COLOR, 90),
             ("Move: Left / Right or A / D   |   Space: jump   |   Escape: exit", body_font, TEXT_COLOR, 130),
+            (f"Score: {score}   |   Coins remaining: {len(coins)}   |   10 points per coin", body_font, (255, 211, 94), 175),
             (f"X: {player.x:.1f}   Y: {player.y:.1f}   Vertical speed: {player.vy:.0f}", body_font, TEXT_COLOR, 470),
             (f"{'GROUNDED' if player.grounded else 'AIRBORNE'} | Jump onto a platform; walk off to fall.", body_font, TEXT_COLOR, 450),
             (f"FPS: {fps}   Frames: {stats.frame_count}   Updates: {stats.update_count}", body_font, TEXT_COLOR, 495),
@@ -33,6 +36,11 @@ class Renderer:
             else:
                 pygame.draw.rect(screen, (82, 116, 143), rect, border_radius=3)
                 pygame.draw.line(screen, TEXT_COLOR, rect.topleft, rect.topright, width=2)
+        for coin in coins:
+            bounds = coin.bounds
+            rect = pygame.Rect(round(bounds.x), round(bounds.y), round(bounds.width), round(bounds.height))
+            pygame.draw.ellipse(screen, (255, 211, 94), rect)
+            pygame.draw.ellipse(screen, TEXT_COLOR, rect, width=2)
         body = pygame.Rect(round(player.x), round(player.y), player.width, player.height)
         pygame.draw.rect(screen, ACCENT_COLOR, body, border_radius=4)
         pygame.draw.rect(screen, TEXT_COLOR, body, width=2, border_radius=4)

@@ -40,3 +40,7 @@ Possible components: Game, GameState, Player, Platform, Coin, Enemy, optional Pr
 ## Present authorization
 
 Phases 1 and 2 approved; Milestones 1–4 confirmed. Milestone 5 (platforms and collision detection) authorized on 2026-11-26. Stop for owner confirmation after verification before starting Milestone 6. Prior authorization established the local project and GitHub destination.
+
+## Current gate — 2026-11-27
+
+Milestones 1–5 confirmed. Milestone 6 coins and score implemented and locally tested; await owner confirmation before Milestone 7. Earlier gate entries are historical.

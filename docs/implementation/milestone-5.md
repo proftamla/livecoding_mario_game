@@ -75,3 +75,7 @@ The native check requires Cocoa and a focused window. The first six stages use n
 ## Verification and gate
 
 74 automated tests passed, retaining the earlier 50 cases with updated geometry/render interfaces. All ten native stages passed with clean exit. [Full results and bug record](../testing/milestone-5-results.md) include limits and evidence. Stop for owner confirmation before Milestone 6: coins and score.
+
+## Owner review
+
+Milestone 5 confirmed on 2026-11-27; Milestone 6 authorized. The original status above records the previous review gate.

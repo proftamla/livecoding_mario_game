@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from src.entities.platform import Platform
+from src.entities.coin import Coin
 from src.game.config import GROUND_Y, PLAYER_SPAWN, WINDOW_SIZE
 from src.systems.geometry import AABB
 
@@ -10,6 +11,7 @@ from src.systems.geometry import AABB
 class LevelDefinition:
     spawn: tuple[float, float]
     platforms: tuple[Platform, ...]
+    coins: tuple[Coin, ...] = ()
 
 
 # Tall side solids retain the previous horizontal window boundaries in midair.
@@ -21,4 +23,9 @@ GROUND_AND_WALLS = (
 DEFAULT_LEVEL = LevelDefinition(PLAYER_SPAWN, GROUND_AND_WALLS + (
     Platform(AABB(160, 326, 160, 18), "Left platform"),
     Platform(AABB(680, 326, 160, 18), "Right platform"),
+), coins=(
+    Coin(AABB(370, 368, 20, 24)),
+    Coin(AABB(570, 368, 20, 24)),
+    Coin(AABB(220, 288, 20, 24)),
+    Coin(AABB(740, 288, 20, 24)),
 ))

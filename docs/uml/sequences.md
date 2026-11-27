@@ -55,23 +55,25 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant Session as GameSession
-    participant Collision as CollisionManager
-    participant Coin
+    participant Game
+    participant Physics as PhysicsSystem
+    participant Level
+    participant Bounds as AABB
     participant Renderer
-    participant UI
-    Session->>Collision: Query player and active coins
-    Collision-->>Session: Overlapping coin
-    Session->>Coin: collect()
-    alt First collection
-        Coin-->>Session: Value 10 and mark collected
-        Session->>Session: Add value to score
-    else Already collected
-        Coin-->>Session: Value 0
+    Game->>Physics: step_player(player, dt, solids, horizontal)
+    Game->>Level: collect_coins()
+    loop Each remaining coin
+        Level->>Bounds: player.bounds.overlaps(coin.bounds)
+        Bounds-->>Level: overlap result
     end
-    Renderer->>UI: Draw current score
-    Note over Renderer: Collected coins are not drawn
+    Level->>Level: Keep non-overlapping coins
+    Level->>Level: score += removed_count * 10
+    Note over Level: Removed coins cannot score again
+    Game->>Renderer: draw(player, platforms, remaining coins, score)
 ```
+
+This sequence describes the implemented Milestone 6 behavior. Other sequences include future session/state and restart work.
+
 
 ## Enemy contact, damage and game over — FR-008 through FR-011
 

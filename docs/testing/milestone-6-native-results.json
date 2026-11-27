@@ -1,0 +1,38 @@
+{
+  "driver": "cocoa",
+  "physical_input_tested": false,
+  "fixtures_used": false,
+  "stages": [
+    {
+      "stage": "ground coin",
+      "score": 10,
+      "expected": 10,
+      "passed": true
+    },
+    {
+      "stage": "right platform coin",
+      "score": 20,
+      "expected": 20,
+      "passed": true
+    },
+    {
+      "stage": "left ground coin",
+      "score": 30,
+      "expected": 30,
+      "passed": true
+    },
+    {
+      "stage": "left platform coin",
+      "score": 40,
+      "expected": 40,
+      "passed": true
+    },
+    {
+      "stage": "score stable after collection",
+      "score": 40,
+      "expected": 40,
+      "passed": true
+    }
+  ],
+  "clean_exit": true
+}

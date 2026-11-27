@@ -147,3 +147,7 @@ FR-003 and FR-004 now have automated and scripted native jump/gravity/landing ev
 ## Implementation progress — Milestone 5
 
 FR-005 now has solid-platform landing, support, side/underside and edge-departure evidence. FR-009 solid collision detection is implemented; coin/enemy/goal trigger behavior remains future acceptance work. Milestone 5 uses static rectangles, a safe full-width ground slab and two raised platforms. Physical-key review remains explicit. Confirm Milestone 5 before coins/score in Milestone 6.
+
+## Milestone 6 progress — 2026-11-27
+
+Owner confirmed Milestone 5. FR-006 coin collection, FR-007 ten-point scoring and the coin/score portions of FR-009/014 now have automated and native evidence. Restart acceptance remains Milestone 9. See [Milestone 6 results](../testing/milestone-6-results.md). Stop before Milestone 7 pending owner confirmation.

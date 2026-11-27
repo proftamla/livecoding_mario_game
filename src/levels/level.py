@@ -1,7 +1,9 @@
-"""Runtime ownership: one fresh player and immutable solid surfaces."""
+"""Runtime ownership: fresh player, remaining coins, score and solid surfaces."""
 
 from dataclasses import dataclass
 from src.entities.player import Player
+from src.entities.coin import Coin
+from src.game.config import COIN_POINTS
 from src.entities.platform import Platform
 from src.levels.definition import DEFAULT_LEVEL, LevelDefinition
 from src.systems.geometry import AABB, CONTACT_EPSILON
@@ -11,6 +13,8 @@ from src.systems.geometry import AABB, CONTACT_EPSILON
 class Level:
     player: Player
     platforms: tuple[Platform, ...]
+    coins: tuple[Coin, ...] = ()
+    score: int = 0
 
     @classmethod
     def from_definition(cls, definition: LevelDefinition = DEFAULT_LEVEL) -> "Level":
@@ -24,7 +28,15 @@ class Level:
             and bounds.right > platform.bounds.x + CONTACT_EPSILON
             for platform in definition.platforms
         )
-        return cls(player, definition.platforms)
+        return cls(player, definition.platforms, definition.coins)
+
+    def collect_coins(self) -> int:
+        """Remove overlapping coins and award points once for each removal."""
+        remaining = tuple(coin for coin in self.coins if not self.player.bounds.overlaps(coin.bounds))
+        collected = len(self.coins) - len(remaining)
+        self.coins = remaining
+        self.score += collected * COIN_POINTS
+        return collected
 
     @property
     def solids(self) -> tuple[AABB, ...]:

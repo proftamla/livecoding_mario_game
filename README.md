@@ -4,10 +4,12 @@ Educational Python/Pygame platform adventure developed systematically through th
 
 ## Current status
 
-Phase 1 and Phase 2 approved on 2026-11-26. **Milestones 1–4 confirmed. Milestone 5 adds platforms and collision detection; awaiting confirmation before Milestone 6.**
+Phase 1 and Phase 2 approved on 2026-11-26. **Milestones 1–5 confirmed. Milestone 6 adds coins and score; awaiting confirmation before Milestone 7.**
 
-The 960×540 Pygame window now contains a placeholder player. Move with Left/Right or A/D; release to stop. Opposite keys cancel and window boundaries keep the player visible. Escape/close exits. Space jumps while grounded. Solid ground and two raised platforms support landings and block sides/undersides; walking off an edge triggers falling. Coins and score are not implemented yet.
+The 960×540 Pygame window now contains a placeholder player. Move with Left/Right or A/D; release to stop. Opposite keys cancel and window boundaries keep the player visible. Escape/close exits. Space jumps while grounded. Solid ground and two raised platforms support landings and block sides/undersides; walking off an edge triggers falling. Four gold coins award 10 points each, once per playthrough. The HUD shows score and coins remaining.
 
+- [Milestone 6 explanation](docs/implementation/milestone-6.md)
+- [Milestone 6 verification results](docs/testing/milestone-6-results.md)
 - [Milestone 5 explanation](docs/implementation/milestone-5.md)
 - [Milestone 5 verification results](docs/testing/milestone-5-results.md)
 - [Milestone 4 explanation](docs/implementation/milestone-4.md)
@@ -35,7 +37,7 @@ npm ci --prefix documentation
 python3 documentation/serve.py
 ```
 
-Open http://127.0.0.1:8765. This runs the documentation viewer; Milestone 5 awaits confirmation before Milestone 6.
+Open http://127.0.0.1:8765. This runs the documentation viewer; Milestone 6 awaits confirmation before Milestone 7.
 
 ## Technology
 
@@ -81,20 +83,20 @@ Tests use SDL's dummy display; launching the game normally uses the native deskt
 
 Open this repository folder. The Python, Python Debugger and Pylance extensions are already installed locally; recommended extensions are listed in `.vscode/extensions.json`.
 
-Use **Python: Select Interpreter** from the Command Palette if necessary and choose `.venv/bin/python`. Open `src/main.py`, choose **Platform Adventure — Milestone 5** in Run and Debug, then press **F5**. The launch configuration explicitly uses `.venv` and the repository working directory.
+Use **Python: Select Interpreter** from the Command Palette if necessary and choose `.venv/bin/python`. Open `src/main.py`, choose **Platform Adventure — Milestone 6** in Run and Debug, then press **F5**. The launch configuration explicitly uses `.venv` and the repository working directory.
 
 For debugging, click the gutter beside the `Game(Renderer()).run()` line to set a breakpoint. F5 starts/continues; F10 steps over; F11 steps into; Shift+F5 stops. Interactive breakpoint stepping is documented but not yet manually verified. The Testing panel discovers the pytest suite.
 
 ## Next step
 
-Review platform landing, edge departure, sides and head impacts. Confirm Milestone 5 before Milestone 6: coins and score.
+Collect the four coins and check the score reaches 40. Confirm Milestone 6 before Milestone 7: enemies.
 
 ## Roadmap
 
-Requirements and architecture approved → Milestones 1–4 confirmed → Milestone 5 review → remaining incremental implementation → full QA → local execution verification → documentation completion → GitHub readiness.
+Requirements and architecture approved → Milestones 1–5 confirmed → Milestone 6 review → remaining incremental implementation → full QA → local execution verification → documentation completion → GitHub readiness.
 
 ## Known issues and screenshots
 
-No confirmed game defect from the current checks. Physical close/Escape interaction and interactive debugger stepping remain manual review checks; see the results document. Coins, score and later gameplay features remain unimplemented. The fractional-contact defect found in Milestone 5 is fixed and documented in its results.
+No confirmed game defect from the current checks. Physical close/Escape interaction and interactive debugger stepping remain manual review checks; see the results document. Enemies, health, victory and restart remain future work. The fractional-contact defect found in Milestone 5 is fixed and documented in its results.
 
-![Milestone 5 platforms](docs/screenshots/milestone-5-platforms.png)
+![Milestone 6 coins and score](docs/screenshots/milestone-6-coins.png)

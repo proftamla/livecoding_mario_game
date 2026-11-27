@@ -91,9 +91,6 @@ classDiagram
     }
     class Coin {
         +AABB bounds
-        +int value
-        +bool collected
-        +collect() int
     }
     class Enemy {
         +float x
@@ -110,12 +107,15 @@ classDiagram
     class LevelDefinition {
         +tuple spawn
         +tuple platforms
-        +tuple coin_definitions
+        +tuple coins
         +tuple enemy_definitions
     }
     class Level {
         +tuple platforms
         +tuple solids
+        +tuple coins
+        +int score
+        +collect_coins() int
         +from_definition(definition) Level
     }
     class PhysicsSystem {
@@ -126,7 +126,7 @@ classDiagram
         +overlaps(a, b) bool
     }
     class Renderer {
-        +draw(surface, stats, player, platforms)
+        +draw(surface, stats, player, platforms, coins, score)
     }
     class UI {
         +draw(surface, score, health, state)
@@ -160,4 +160,4 @@ classDiagram
 
 Filled diamonds indicate exclusive runtime ownership. Open diamonds indicate injected adapters whose lifecycle is managed by the application. Dashed arrows indicate use/creation. No inheritance is proposed: static geometry is shared through AABB composition, not an artificial entity base class. Attributes shown are the important design fields, not exhaustive implementation signatures.
 
-Implementation status after Milestone 5: LevelDefinition, Level, Platform, AABB and CollisionManager now exist alongside input, timing and Player motion. Level owns the player and shares immutable surface data from its blueprint. PhysicsSystem resolves X/gravity/Y against explicit solids; Renderer accepts surface, LoopStats, PlayerView and platform geometry. GameSession, coins, score, enemies, health and terminal/restart behavior remain target design. Platform rendering reads the same bounds used by collision detection.
+Implementation status after Milestone 6: Level owns player, remaining immutable Coins and score. Game.update calls Level.collect_coins after solid physics. Renderer reads geometry and score without mutation. COIN_POINTS is centrally configured as 10. GameSession, enemies, health and terminal/restart behavior remain target design. Runtime platform/coin data can share immutable values between levels; each level owns its remaining tuple and score.

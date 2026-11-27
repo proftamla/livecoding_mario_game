@@ -75,8 +75,8 @@ class PlatformProbe(Renderer):
         elif name == 'fall onto raised platform':
             self.fixture(x=720, y=100, vy=900, grounded=False)
 
-    def draw(self, screen, stats, player, platforms=(), coins=(), score=0):
-        super().draw(screen, stats, player, platforms, coins, score)
+    def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=()):
+        super().draw(screen, stats, player, platforms, coins, score, enemies)
         if self.driver is None:
             self.driver = pygame.display.get_driver()
             if self.driver != 'cocoa':

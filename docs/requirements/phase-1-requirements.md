@@ -151,3 +151,7 @@ FR-005 now has solid-platform landing, support, side/underside and edge-departur
 ## Milestone 6 progress — 2026-11-27
 
 Owner confirmed Milestone 5. FR-006 coin collection, FR-007 ten-point scoring and the coin/score portions of FR-009/014 now have automated and native evidence. Restart acceptance remains Milestone 9. See [Milestone 6 results](../testing/milestone-6-results.md). Stop before Milestone 7 pending owner confirmation.
+
+## Milestone 7 progress — 2026-11-27
+
+Milestone 6 confirmed. FR-008 patrol implemented with automated/native evidence. Enemy damage/health remain Milestone 8. See [results](../testing/milestone-7-results.md). Await owner confirmation before Milestone 8; earlier status entries are historical.

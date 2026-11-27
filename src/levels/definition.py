@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from src.entities.platform import Platform
 from src.entities.coin import Coin
+from src.entities.enemy import EnemyDefinition
 from src.game.config import GROUND_Y, PLAYER_SPAWN, WINDOW_SIZE
 from src.systems.geometry import AABB
 
@@ -12,6 +13,7 @@ class LevelDefinition:
     spawn: tuple[float, float]
     platforms: tuple[Platform, ...]
     coins: tuple[Coin, ...] = ()
+    enemies: tuple[EnemyDefinition, ...] = ()
 
 
 # Tall side solids retain the previous horizontal window boundaries in midair.
@@ -28,4 +30,4 @@ DEFAULT_LEVEL = LevelDefinition(PLAYER_SPAWN, GROUND_AND_WALLS + (
     Coin(AABB(570, 368, 20, 24)),
     Coin(AABB(220, 288, 20, 24)),
     Coin(AABB(740, 288, 20, 24)),
-))
+), enemies=(EnemyDefinition(x=560, y=GROUND_Y - 32, patrol_min=520, patrol_max=640),))

@@ -44,3 +44,7 @@ Phases 1 and 2 approved; Milestones 1–4 confirmed. Milestone 5 (platforms and 
 ## Current gate — 2026-11-27
 
 Milestones 1–5 confirmed. Milestone 6 coins and score implemented and locally tested; await owner confirmation before Milestone 7. Earlier gate entries are historical.
+
+## Milestone 7 progress — 2026-11-27
+
+Milestone 6 confirmed. FR-008 patrol implemented with automated/native evidence. Enemy damage/health remain Milestone 8. See [results](testing/milestone-7-results.md). Await owner confirmation before Milestone 8; earlier status entries are historical.

@@ -94,12 +94,11 @@ classDiagram
     }
     class Enemy {
         +float x
-        +float y
-        +float speed
+        +EnemyDefinition definition
         +int direction
-        +float patrol_min
-        +float patrol_max
+        +AABB bounds
         +step(dt)
+        +snapshot() EnemyView
     }
     class Goal {
         +AABB bounds
@@ -114,6 +113,7 @@ classDiagram
         +tuple platforms
         +tuple solids
         +tuple coins
+        +tuple enemies
         +int score
         +collect_coins() int
         +from_definition(definition) Level
@@ -160,4 +160,35 @@ classDiagram
 
 Filled diamonds indicate exclusive runtime ownership. Open diamonds indicate injected adapters whose lifecycle is managed by the application. Dashed arrows indicate use/creation. No inheritance is proposed: static geometry is shared through AABB composition, not an artificial entity base class. Attributes shown are the important design fields, not exhaustive implementation signatures.
 
-Implementation status after Milestone 6: Level owns player, remaining immutable Coins and score. Game.update calls Level.collect_coins after solid physics. Renderer reads geometry and score without mutation. COIN_POINTS is centrally configured as 10. GameSession, enemies, health and terminal/restart behavior remain target design. Runtime platform/coin data can share immutable values between levels; each level owns its remaining tuple and score.
+Historical implementation status after Milestone 6: Level owns player, remaining immutable Coins and score. Game.update calls Level.collect_coins after solid physics. Renderer reads geometry and score without mutation. COIN_POINTS is centrally configured as 10. GameSession, enemies, health and terminal/restart behavior remain target design. Runtime platform/coin data can share immutable values between levels; each level owns its remaining tuple and score.
+
+## Milestone 7 implementation detail
+
+```mermaid
+classDiagram
+    class EnemyDefinition {
+        +float x
+        +float y
+        +float patrol_min
+        +float patrol_max
+        +float speed
+        +int direction
+    }
+    class Enemy {
+        +float x
+        +int direction
+        +step(dt)
+        +snapshot() EnemyView
+    }
+    class EnemyView {
+        +AABB bounds
+        +int direction
+    }
+    Level "1" *-- "0..*" Enemy : fresh patrol state
+    Enemy --> EnemyDefinition : immutable settings
+    Enemy ..> EnemyView : snapshot
+    Renderer ..> EnemyView : read only
+    Game --> Enemy : fixed step
+```
+
+Milestone 7 supersedes the previous status: Enemy is implemented. EnemyDefinition is immutable and each level creates fresh mutable patrol state. EnemyView keeps drawing separate. GameSession, health, damage and terminal/restart behavior remain future work.

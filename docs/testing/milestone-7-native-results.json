@@ -1,0 +1,23 @@
+{
+  "driver": "cocoa",
+  "physical_input_tested": false,
+  "fixtures_used": false,
+  "stages": [
+    {
+      "stage": "right endpoint reversal",
+      "passed": true,
+      "x": 640
+    },
+    {
+      "stage": "left endpoint reversal",
+      "passed": true,
+      "x": 520.75
+    },
+    {
+      "stage": "movement and coin collection retained",
+      "passed": true,
+      "score": 10
+    }
+  ],
+  "clean_exit": true
+}

@@ -1,8 +1,9 @@
-"""Runtime ownership: fresh player, remaining coins, score and solid surfaces."""
+"""Runtime ownership: fresh player/enemies, remaining coins, score and solids."""
 
 from dataclasses import dataclass
 from src.entities.player import Player
 from src.entities.coin import Coin
+from src.entities.enemy import Enemy
 from src.game.config import COIN_POINTS
 from src.entities.platform import Platform
 from src.levels.definition import DEFAULT_LEVEL, LevelDefinition
@@ -15,6 +16,7 @@ class Level:
     platforms: tuple[Platform, ...]
     coins: tuple[Coin, ...] = ()
     score: int = 0
+    enemies: tuple[Enemy, ...] = ()
 
     @classmethod
     def from_definition(cls, definition: LevelDefinition = DEFAULT_LEVEL) -> "Level":
@@ -28,7 +30,8 @@ class Level:
             and bounds.right > platform.bounds.x + CONTACT_EPSILON
             for platform in definition.platforms
         )
-        return cls(player, definition.platforms, definition.coins)
+        return cls(player, definition.platforms, definition.coins,
+                   enemies=tuple(Enemy.from_definition(d) for d in definition.enemies))
 
     def collect_coins(self) -> int:
         """Remove overlapping coins and award points once for each removal."""

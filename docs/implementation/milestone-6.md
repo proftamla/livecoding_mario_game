@@ -38,3 +38,7 @@ For teaching, inspect Coin, Level.collect_coins, Game.update and Renderer.draw i
 ## Validation and approval gate
 
 82 automated tests pass. Five native Cocoa stages verify all four coins using normal scripted movement, score increments, stable final score and clean exit. No fixture teleports used. [Results](../testing/milestone-6-results.md). No new dependencies. Do not begin Milestone 7 until owner confirmation.
+
+## Owner review
+
+Milestone 6 confirmed on 2026-11-27; Milestone 7 authorized. Original gate above is historical.

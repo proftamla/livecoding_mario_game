@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from src.entities.player import Player
 from src.entities.coin import Coin
+from src.entities.goal import Goal
 from src.entities.enemy import Enemy
 from src.game.config import COIN_POINTS
 from src.entities.platform import Platform
@@ -19,6 +20,7 @@ class Level:
     enemies: tuple[Enemy, ...] = ()
     spawn: tuple[float, float] = DEFAULT_LEVEL.spawn
     spawn_grounded: bool = True
+    goal: Goal | None = None
 
     @classmethod
     def from_definition(cls, definition: LevelDefinition = DEFAULT_LEVEL) -> "Level":
@@ -34,7 +36,7 @@ class Level:
         )
         return cls(player, definition.platforms, definition.coins,
                    enemies=tuple(Enemy.from_definition(d) for d in definition.enemies),
-                   spawn=definition.spawn, spawn_grounded=player.grounded)
+                   spawn=definition.spawn, spawn_grounded=player.grounded, goal=definition.goal)
 
     def collect_coins(self) -> int:
         """Remove overlapping coins and award points once for each removal."""

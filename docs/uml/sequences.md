@@ -187,3 +187,30 @@ sequenceDiagram
 ```
 
 This is the current implementation. Earlier GameSession-based diagrams remain the target abstraction; victory restart is pending Milestone 10.
+
+## Implemented victory — Milestone 10
+
+```mermaid
+sequenceDiagram
+    participant Game
+    participant Damage as DamageSystem
+    participant Level
+    participant Renderer
+    Game->>Damage: handle_fall(level)
+    alt No fall
+        Game->>Level: collect_coins()
+        Game->>Damage: handle_enemy_contact(level)
+        alt Health is zero
+            Game->>Game: state = GAME_OVER
+        else Alive and overlapping goal
+            Game->>Game: state = WON
+        end
+    else Fall occurred
+        Note over Game: Skip goal check on this step
+    end
+    Game->>Renderer: Draw terminal outcome and final score
+    Note over Game: Both terminal states freeze gameplay
+    Game->>Game: Fresh R press replaces run from either terminal state
+```
+
+This implements the agreed lethal-damage priority and optional-coins victory rule. The earlier Milestone 9 restart sequence now applies to either GAME_OVER or WON.

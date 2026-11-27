@@ -234,3 +234,25 @@ classDiagram
 ```
 
 Current status after Milestone 9: explicit game-over state and fresh-run restart are implemented in Game/Level. GameSession remains a possible later extraction (ADR-007). WON and goal behavior remain Milestone 10. Previous status paragraphs and the larger target diagram describe earlier stages or future design.
+
+## Milestone 10 goal and victory
+
+```mermaid
+classDiagram
+    class Goal {
+        +AABB bounds
+    }
+    class GameState {
+        <<enumeration>>
+        PLAYING
+        GAME_OVER
+        WON
+    }
+    Level --> Goal : immutable exit trigger
+    LevelDefinition --> Goal : authored geometry
+    Game --> Goal : overlap after damage
+    Game --> GameState : terminal outcome
+    Renderer ..> Goal : draws same bounds
+```
+
+Current implementation after Milestone 10: Goal, WON and victory restart exist. Game owns state as ADR-007 records, while Level owns entities/progress and shares immutable goal geometry. Earlier implementation statuses are historical; GameSession remains a possible extraction rather than an implemented class.

@@ -24,8 +24,8 @@ class RestartProbe(Renderer):
     def record(self, name, player, score):
         self.results.append(dict(stage=name, health=player.health, score=score, passed=True))
 
-    def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None):
-        super().draw(screen, stats, player, platforms, coins, score, enemies, state)
+    def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None):
+        super().draw(screen, stats, player, platforms, coins, score, enemies, state, goal)
         self.driver = pygame.display.get_driver()
         assert self.driver == 'cocoa'
         if monotonic() - self.started > 20:

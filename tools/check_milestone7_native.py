@@ -16,8 +16,8 @@ class EnemyProbe(Renderer):
         self.done = False
         self.driver = None
 
-    def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None):
-        super().draw(screen, stats, player, platforms, coins, score, enemies, state)
+    def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None):
+        super().draw(screen, stats, player, platforms, coins, score, enemies, state, goal)
         self.driver = pygame.display.get_driver()
         assert self.driver == 'cocoa'
         assert len(enemies) == 1

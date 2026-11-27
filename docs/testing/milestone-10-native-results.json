@@ -1,0 +1,36 @@
+{
+  "driver": "cocoa",
+  "physical_input_tested": false,
+  "fixtures_used": false,
+  "stages": [
+    {
+      "stage": "visible exit in fresh level",
+      "health": 3,
+      "score": 0,
+      "coins_remaining": 4,
+      "passed": true
+    },
+    {
+      "stage": "reach exit alive with coins remaining",
+      "health": 2,
+      "score": 10,
+      "coins_remaining": 3,
+      "passed": true
+    },
+    {
+      "stage": "victory freezes gameplay",
+      "health": 2,
+      "score": 10,
+      "coins_remaining": 3,
+      "passed": true
+    },
+    {
+      "stage": "R restores fresh run from victory",
+      "health": 3,
+      "score": 0,
+      "coins_remaining": 4,
+      "passed": true
+    }
+  ],
+  "clean_exit": true
+}

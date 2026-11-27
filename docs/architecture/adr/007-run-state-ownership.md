@@ -9,3 +9,5 @@ Decision: add GameState and let Game own PLAYING/GAME_OVER plus `_start_run` and
 Alternative: extract GameSession now. This would move working coordination across files during the game-over milestone without adding required behavior. Extraction remains possible when state/level complexity warrants it.
 
 Consequences: fewer moving pieces for the live educational demonstration, straightforward reset tests and no duplicate score/state owners. Game remains the simulation coordinator as well as the frame-loop owner, so target diagrams must clearly distinguish implemented responsibilities from future extraction. This is an implementation refinement of ADR-005, not a change to game rules.
+
+Milestone 10 follow-up: Milestone 9 confirmed; WON and restart from victory now use the same Game-owned terminal guard and reset path. Milestone 10 review pending.

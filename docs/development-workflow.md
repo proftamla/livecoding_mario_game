@@ -56,3 +56,7 @@ Milestone 7 confirmed. FR-010 health/immunity/nonlethal fall recovery and health
 ## Milestone 9 progress — 2026-11-27
 
 Milestone 8 confirmed. FR-011 game over and FR-012 restart from game over implemented; FR-007 score reset and FR-014 terminal display have evidence. Victory/restart from victory remain Milestone 10. See [results](testing/milestone-9-results.md). Await confirmation before Milestone 10. Earlier gate entries are historical.
+
+## Milestone 10 progress — 2026-11-27
+
+Milestone 9 confirmed. FR-013 goal/victory and the remaining goal/terminal/restart portions of FR-009/012/014 implemented with automated/native evidence. Coins remain optional for victory. See [results](testing/milestone-10-results.md). Await confirmation before Milestone 11 (optional projectiles). Earlier gate entries are historical; full MVP/project acceptance is not implied by milestone tests alone.

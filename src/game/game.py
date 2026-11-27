@@ -50,11 +50,15 @@ class Game:
         self.physics.step_player(self.player, dt, self.level.solids, self.input.horizontal)
         for enemy in self.level.enemies:
             enemy.step(dt)
-        if not self.damage.handle_fall(self.level):
+        fell = self.damage.handle_fall(self.level)
+        if not fell:
             self.level.collect_coins()
             self.damage.handle_enemy_contact(self.level)
         if self.player.health <= 0:
             self.state = GameState.GAME_OVER
+            self.pending_jump = False
+        elif not fell and self.level.goal is not None and self.player.bounds.overlaps(self.level.goal.bounds):
+            self.state = GameState.WON
             self.pending_jump = False
         self.stats = LoopStats(
             frame_count=self.stats.frame_count,
@@ -99,7 +103,7 @@ class Game:
         self.state = GameState.PLAYING
 
     def restart(self) -> bool:
-        if self.state is not GameState.GAME_OVER:
+        if self.state not in (GameState.GAME_OVER, GameState.WON):
             return False
         self._start_run()
         return True
@@ -125,7 +129,7 @@ class Game:
                 self.process_frame(elapsed, clock.get_fps(), input_frame)
                 self.renderer.draw(screen, self.stats, self.player.snapshot(), self.level.platforms,
                                    self.level.coins, self.level.score,
-                                   tuple(enemy.snapshot() for enemy in self.level.enemies), self.state)
+                                   tuple(enemy.snapshot() for enemy in self.level.enemies), self.state, self.level.goal)
                 pygame.display.flip()
         finally:
             self.running = False

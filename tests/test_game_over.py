@@ -146,8 +146,8 @@ def test_terminal_render_and_r_restart_use_real_event_loop(monkeypatch):
             self.stage = 0
             self.states = []
 
-        def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None):
-            super().draw(screen, stats, player, platforms, coins, score, enemies, state)
+        def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None):
+            super().draw(screen, stats, player, platforms, coins, score, enemies, state, goal)
             self.states.append(state)
             if self.stage == 0:
                 self.game.player.health = 1
@@ -175,7 +175,7 @@ def test_quit_takes_priority_over_restart_in_terminal_loop(monkeypatch):
             self.game = None
             self.stage = 0
 
-        def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None):
+        def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None):
             if self.stage == 0:
                 self.game.player.health = 1
                 self.game.player.y = FALL_Y

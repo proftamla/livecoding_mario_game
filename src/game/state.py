@@ -1,7 +1,8 @@
-"""Explicit gameplay states; victory is introduced in Milestone 10."""
+"""Explicit gameplay states for active play and terminal outcomes."""
 from enum import Enum, auto
 
 
 class GameState(Enum):
     PLAYING = auto()
     GAME_OVER = auto()
+    WON = auto()

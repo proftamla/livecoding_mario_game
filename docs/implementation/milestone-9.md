@@ -34,3 +34,7 @@ VS Code: **Platform Adventure — Milestone 9**, F5. Click the window. Use A/D o
 For live teaching, inspect GameState, Game.update's terminal guard, Game.process_frame, Game.restart/_start_run and the renderer overlay. A breakpoint at the lethal transition or `_start_run` shows the change. Physical keyboard/window controls and interactive debugger stepping remain owner review checks.
 
 [Verification results](../testing/milestone-9-results.md). Stop for owner confirmation before Milestone 10.
+
+## Owner review
+
+Milestone 9 confirmed on 2026-11-27; Milestone 10 authorized. Victory limitations above describe the historical Milestone 9 build and are resolved by Milestone 10.

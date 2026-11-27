@@ -21,9 +21,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         allowed = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/style.css": "style.css"}
         file = SITE / allowed[path] if path in allowed else None
-        if path in {"/media/milestone-1-window.png", "/media/milestone-2-loop.png", "/media/milestone-3-player.png", "/media/milestone-4-jump.png", "/media/milestone-5-platforms.png", "/media/milestone-6-coins.png", "/media/milestone-7-enemy.png", "/media/milestone-8-health.png"}:
+        if path in {"/media/milestone-1-window.png", "/media/milestone-2-loop.png", "/media/milestone-3-player.png", "/media/milestone-4-jump.png", "/media/milestone-5-platforms.png", "/media/milestone-6-coins.png", "/media/milestone-7-enemy.png", "/media/milestone-8-health.png", "/media/milestone-9-game-over.png", "/media/milestone-9-restart.png"}:
             file = ROOT / "docs/screenshots" / path.rsplit("/", 1)[-1]
-        if path in {"/data/milestone-2-native-results.json", "/data/milestone-3-native-results.json", "/data/milestone-4-native-results.json", "/data/milestone-4-native-attempt1.json", "/data/milestone-5-native-results.json", "/data/milestone-6-native-results.json", "/data/milestone-7-native-results.json", "/data/milestone-8-native-results.json"}:
+        if path in {"/data/milestone-2-native-results.json", "/data/milestone-3-native-results.json", "/data/milestone-4-native-results.json", "/data/milestone-4-native-attempt1.json", "/data/milestone-5-native-results.json", "/data/milestone-6-native-results.json", "/data/milestone-7-native-results.json", "/data/milestone-8-native-results.json", "/data/milestone-9-native-results.json"}:
             file = ROOT / "docs/testing" / path.rsplit("/", 1)[-1]
         if path.startswith("/vendor/"):
             candidate = (SITE / "node_modules" / path[len("/vendor/"):]).resolve()

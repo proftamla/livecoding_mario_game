@@ -158,3 +158,32 @@ sequenceDiagram
 ```
 
 This sequence describes current behavior. Earlier game-over/restart sequences remain the approved target for later milestones.
+
+## Implemented game over and restart — Milestone 9
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant Input as InputManager
+    participant Game
+    participant Level
+    participant Renderer
+    Game->>Level: Process ordered damage triggers
+    alt Health reaches zero
+        Game->>Game: state = GAME_OVER and clear pending jump
+    end
+    loop Terminal frames
+        Input-->>Game: InputFrame
+        Note over Game: No gameplay updates, clear accumulated time
+        Game->>Renderer: Draw frozen scene and GAME OVER
+    end
+    Player->>Input: Fresh R press
+    Input-->>Game: restart_pressed = true
+    Game->>Game: restart() then _start_run()
+    Game->>Level: from_definition(): replace mutable run
+    Game->>Input: reset held keys
+    Game->>Game: Reset timer, diagnostics, input and enter PLAYING
+    Game->>Renderer: Draw fresh run without old frame updates
+```
+
+This is the current implementation. Earlier GameSession-based diagrams remain the target abstraction; victory restart is pending Milestone 10.

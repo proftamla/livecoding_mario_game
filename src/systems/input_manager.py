@@ -7,7 +7,7 @@ from src.systems.input_frame import InputFrame
 LEFT_KEYS = {pygame.K_LEFT, pygame.K_a}
 RIGHT_KEYS = {pygame.K_RIGHT, pygame.K_d}
 MOVEMENT_KEYS = LEFT_KEYS | RIGHT_KEYS
-CONTROL_KEYS = MOVEMENT_KEYS | {pygame.K_SPACE}
+CONTROL_KEYS = MOVEMENT_KEYS | {pygame.K_SPACE, pygame.K_r}
 
 
 class InputManager:
@@ -21,6 +21,7 @@ class InputManager:
     def poll(self) -> InputFrame:
         quit_requested = False
         jump_pressed = False
+        restart_pressed = False
         focus_lost = False
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -31,15 +32,22 @@ class InputManager:
                 self.held_keys.clear()
                 self.focused = False
                 jump_pressed = False
+                restart_pressed = False
                 focus_lost = True
             elif event.type == pygame.WINDOWFOCUSGAINED:
                 # Require a fresh press instead of resuming an old held direction.
                 self.held_keys.clear()
                 self.focused = True
             elif event.type == pygame.KEYDOWN and self.focused:
+                # After reset/focus loss, OS repeats cannot revive a held control.
+                if getattr(event, "repeat", False) and event.key not in self.held_keys:
+                    continue
                 if event.key == pygame.K_SPACE and event.key not in self.held_keys:
                     if not getattr(event, "repeat", False):
                         jump_pressed = True
+                if event.key == pygame.K_r and event.key not in self.held_keys:
+                    if not getattr(event, "repeat", False):
+                        restart_pressed = True
                 if event.key in CONTROL_KEYS:
                     self.held_keys.add(event.key)
             elif event.type == pygame.KEYUP:
@@ -48,5 +56,5 @@ class InputManager:
         right = bool(self.held_keys & RIGHT_KEYS)
         return InputFrame(
             horizontal=int(right) - int(left), quit_requested=quit_requested,
-            jump_pressed=jump_pressed, focus_lost=focus_lost,
+            jump_pressed=jump_pressed, focus_lost=focus_lost, restart_pressed=restart_pressed,
         )

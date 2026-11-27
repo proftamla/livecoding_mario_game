@@ -12,6 +12,7 @@ from src.systems.damage import DamageSystem
 from src.game.config import FIXED_DT, TARGET_FPS, WINDOW_SIZE, WINDOW_TITLE
 from src.game.loop_stats import LoopStats
 from src.game.timing import FixedStepTimer
+from src.game.state import GameState
 from src.ui.renderer import Renderer
 
 
@@ -25,6 +26,7 @@ class Game:
         self.timer = FixedStepTimer()
         self.stats = LoopStats()
         self.running = False
+        self.state = GameState.PLAYING
         self.level = Level.from_definition()
         self.physics = PhysicsSystem()
         self.damage = DamageSystem()
@@ -39,6 +41,8 @@ class Game:
 
     def update(self, dt: float) -> None:
         """Advance the player and diagnostics by one equal simulation step."""
+        if self.state is not GameState.PLAYING:
+            return
         self.player.tick_immunity(dt)
         if self.pending_jump:
             self.player.request_jump()
@@ -49,6 +53,9 @@ class Game:
         if not self.damage.handle_fall(self.level):
             self.level.collect_coins()
             self.damage.handle_enemy_contact(self.level)
+        if self.player.health <= 0:
+            self.state = GameState.GAME_OVER
+            self.pending_jump = False
         self.stats = LoopStats(
             frame_count=self.stats.frame_count,
             update_count=self.stats.update_count + 1,
@@ -60,12 +67,20 @@ class Game:
         self, elapsed: float, fps: float = 0.0, input_frame: InputFrame | None = None
     ) -> None:
         """Advance updates separately from drawing; elapsed is measured in seconds."""
+        if input_frame is not None and input_frame.restart_pressed:
+            if self.restart():
+                return  # Show the fresh run without consuming old frame time/input.
         if input_frame is not None:
             self.input = input_frame
             if input_frame.focus_lost:
                 self.pending_jump = False
             self.pending_jump = self.pending_jump or input_frame.jump_pressed
-        self.timer.advance(elapsed, self.update)
+        if self.state is GameState.PLAYING:
+            self.timer.advance(elapsed, self.update)
+        if self.state is not GameState.PLAYING:
+            self.pending_jump = False
+            self.input = InputFrame()
+            self.timer.accumulator = 0.0
         self.stats = LoopStats(
             frame_count=self.stats.frame_count + 1,
             update_count=self.stats.update_count,
@@ -73,14 +88,25 @@ class Game:
             fps=fps,
         )
 
-    def run(self) -> None:
-        """Poll events every frame and pace rendering without busy waiting."""
+    def _start_run(self) -> None:
+        """Replace all mutable run state; keep display and injected adapters."""
         self.timer = FixedStepTimer()
         self.stats = LoopStats()
         self.level = Level.from_definition()
         self.input = InputFrame()
         self.pending_jump = False
         self.input_manager.reset()
+        self.state = GameState.PLAYING
+
+    def restart(self) -> bool:
+        if self.state is not GameState.GAME_OVER:
+            return False
+        self._start_run()
+        return True
+
+    def run(self) -> None:
+        """Poll events every frame and pace rendering without busy waiting."""
+        self._start_run()
         try:
             pygame.display.init()
             pygame.font.init()
@@ -99,7 +125,7 @@ class Game:
                 self.process_frame(elapsed, clock.get_fps(), input_frame)
                 self.renderer.draw(screen, self.stats, self.player.snapshot(), self.level.platforms,
                                    self.level.coins, self.level.score,
-                                   tuple(enemy.snapshot() for enemy in self.level.enemies))
+                                   tuple(enemy.snapshot() for enemy in self.level.enemies), self.state)
                 pygame.display.flip()
         finally:
             self.running = False

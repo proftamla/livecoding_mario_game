@@ -212,3 +212,25 @@ classDiagram
 ```
 
 Current status after Milestone 8: health, immunity and fall recovery are implemented. GameSession, terminal states and restart remain future work. Zero-health terminal processing is deliberately deferred to Milestone 9. Previous implementation status paragraphs are historical.
+
+## Milestone 9 implemented state ownership
+
+```mermaid
+classDiagram
+    class GameState {
+        <<enumeration>>
+        PLAYING
+        GAME_OVER
+    }
+    class Game {
+        +GameState state
+        +restart() bool
+        -_start_run()
+    }
+    Game --> GameState : guards simulation
+    Game "1" *-- "1" Level : replaces on restart
+    InputManager ..> InputFrame : R press edge
+    Renderer ..> GameState : terminal overlay
+```
+
+Current status after Milestone 9: explicit game-over state and fresh-run restart are implemented in Game/Level. GameSession remains a possible later extraction (ADR-007). WON and goal behavior remain Milestone 10. Previous status paragraphs and the larger target diagram describe earlier stages or future design.

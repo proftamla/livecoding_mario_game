@@ -19,8 +19,8 @@ class CoinProbe(Renderer):
     def post(self, kind, key):
         pygame.event.post(pygame.event.Event(kind, key=key))
 
-    def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=()):
-        super().draw(screen, stats, player, platforms, coins, score, enemies)
+    def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None):
+        super().draw(screen, stats, player, platforms, coins, score, enemies, state)
         self.driver = pygame.display.get_driver()
         assert self.driver == 'cocoa', self.driver
         if monotonic() - self.started > 20:

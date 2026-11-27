@@ -1,0 +1,44 @@
+{
+  "driver": "cocoa",
+  "physical_input_tested": false,
+  "fixtures_used": false,
+  "stages": [
+    {
+      "stage": "fall reduces health to 2",
+      "health": 2,
+      "score": 10,
+      "passed": true
+    },
+    {
+      "stage": "fall reduces health to 1",
+      "health": 1,
+      "score": 10,
+      "passed": true
+    },
+    {
+      "stage": "fall reduces health to 0",
+      "health": 0,
+      "score": 10,
+      "passed": true
+    },
+    {
+      "stage": "game over freezes gameplay",
+      "health": 0,
+      "score": 10,
+      "passed": true
+    },
+    {
+      "stage": "R restores fresh run and clears old input",
+      "health": 3,
+      "score": 0,
+      "passed": true
+    },
+    {
+      "stage": "R ignored during play",
+      "health": 3,
+      "score": 0,
+      "passed": true
+    }
+  ],
+  "clean_exit": true
+}

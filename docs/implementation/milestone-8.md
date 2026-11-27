@@ -38,3 +38,7 @@ VS Code: **Platform Adventure — Milestone 8**, F5. Click the game window. Move
 Teach Player.take_damage, DamageSystem.handle_fall, Game.update order and the renderer HUD. Breakpoints reveal immunity countdown and trigger priority; interactive debugger stepping remains a manual review item.
 
 [Verification results](../testing/milestone-8-results.md). Await owner confirmation before Milestone 9.
+
+## Owner review
+
+Milestone 8 confirmed on 2026-11-27; Milestone 9 authorized. Zero-health limitations above describe the historical Milestone 8 build and are resolved by Milestone 9.

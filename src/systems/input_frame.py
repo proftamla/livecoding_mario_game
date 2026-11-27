@@ -10,3 +10,4 @@ class InputFrame:
 
     jump_pressed: bool = False
     focus_lost: bool = False
+    restart_pressed: bool = False

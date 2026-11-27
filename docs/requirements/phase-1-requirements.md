@@ -159,3 +159,7 @@ Milestone 6 confirmed. FR-008 patrol implemented with automated/native evidence.
 ## Milestone 8 progress — 2026-11-27
 
 Milestone 7 confirmed. FR-010 health/immunity/nonlethal fall recovery and health display implemented with automated/native evidence. Game-over/restart remain Milestone 9. See [results](../testing/milestone-8-results.md). Await owner confirmation before Milestone 9. Earlier gate entries are historical.
+
+## Milestone 9 progress — 2026-11-27
+
+Milestone 8 confirmed. FR-011 game over and FR-012 restart from game over implemented; FR-007 score reset and FR-014 terminal display have evidence. Victory/restart from victory remain Milestone 10. See [results](../testing/milestone-9-results.md). Await confirmation before Milestone 10. Earlier gate entries are historical.

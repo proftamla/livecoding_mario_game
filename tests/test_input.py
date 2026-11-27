@@ -50,6 +50,7 @@ def test_aliases_do_not_double_speed_or_release_each_other(manager):
 
 
 def test_key_repeat_is_idempotent(manager):
+    post(pygame.KEYDOWN, key=pygame.K_RIGHT)
     for _ in range(3):
         post(pygame.KEYDOWN, key=pygame.K_RIGHT, repeat=True)
     assert manager.poll().horizontal == 1

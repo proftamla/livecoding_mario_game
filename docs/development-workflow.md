@@ -68,3 +68,7 @@ Milestone 10 confirmed; owner explicitly requested optional projectiles. FR-016 
 ## Milestone 12 progress — 2026-11-27
 
 Milestone 11 confirmed; owner requested UI/game polish and real character/scenery artwork. Original generated art, animated explorer/beetle and a compact health/score HUD are implemented and tested. FR-014 presentation improved; gameplay rules unchanged. See [results](testing/milestone-12-results.md). Stop for owner review. Full project acceptance and publication have not been declared; earlier gate entries are historical.
+
+## Final publication authorization — 2026-11-27
+
+Owner confirmed Milestone 12 and requested final QA, updated documentation and pushing the completed game/assets to proftamla/livecoding_mario_game. All 12 milestone gates are confirmed. The final QA report records execution evidence and manual/compatibility limits. Earlier gate/status entries are historical.

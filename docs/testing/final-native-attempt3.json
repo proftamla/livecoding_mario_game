@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "last_logged_seconds": 672.8,
+  "last_logged_restarts": 190,
+  "exit_code": 139,
+  "native_exception": "EXC_BAD_ACCESS / SIGSEGV",
+  "native_fault_symbol": "pgSurface_Blit",
+  "native_frame": "surf_blit",
+  "runtime": "Pygame 2.6.1 / SDL 2.28.4 / Python 3.13.5 / macOS 26.5 ARM64",
+  "scope": "Single-process isolated run. Exact low-level cause not established; software rendering backend/runtime compatibility under investigation."
+}

@@ -52,3 +52,7 @@ The complete Mermaid models remain in the original Markdown files. Portrait fram
 ## Current milestone — 5
 
 Milestones 1–4 confirmed. Milestone 5 implements static platforms and solid collisions, with 74 passing automated cases and ten passing native stages. Await confirmation before Milestone 6. See [Milestone 5 results](../docs/testing/milestone-5-results.md); earlier milestone sections are historical.
+
+## Final release verification
+
+All 12 milestones are confirmed. The viewer includes current implementation UML and a final QA report. Runtime dependencies are pinned in package.json/package-lock.json: Mermaid 12.4.0, DOMPurify 3.5.0 and Marked 15.0.12. Final npm audit reports zero advisories; use npm ci for the recorded dependency tree. The historical verification report is superseded by its final verification section.

@@ -1,41 +1,26 @@
-# Component view
+# Component view — delivered implementation
 
 ```mermaid
-flowchart LR
-    Main["Composition root: src.main"]
-    subgraph App[Application]
-        Game[Game lifecycle and loop]
-    end
-    subgraph Adapters[Pygame adapters]
-        Input[InputManager]
-        Render[Renderer and UI]
-        PG[Pygame display, events and clock]
-    end
-    subgraph Model[Gameplay model - no display dependency]
-        Session[GameSession and GameState]
-        Physics[PhysicsSystem]
-        Collision[CollisionManager and AABB]
-        Entities[Player, Platform, Coin, Enemy, Goal]
-        Level[Level and LevelDefinition]
-    end
-    Main --> Game
-    Game --> Input
-    Game --> Render
-    Game --> PG
-    Input --> PG
-    Render --> PG
-    Game --> Session
-    Game --> Level
-    Session --> Physics
-    Session --> Collision
-    Session --> Entities
-    Session --> Level
-    Physics --> Collision
+flowchart TD
+    Main[Composition root: src.main] --> Game[Game: loop and explicit states]
+    Game --> Input[InputManager: SDL to InputFrame]
+    Game --> Timer[FixedStepTimer and LoopStats]
+    Game --> Level[Level and immutable LevelDefinition]
+    Game --> Physics[PhysicsSystem and CollisionManager]
+    Game --> Damage[DamageSystem]
+    Game --> Shots[ProjectileSystem]
+    Game --> Render[Renderer]
+    Level --> Entities[Player, Enemy, Coin, Platform, Goal, Projectile]
     Physics --> Entities
-    Entities --> Collision
-    Level --> Entities
-    Render -->|reads| Session
-    Input -->|produces plain input data for| Game
+    Damage --> Level
+    Shots --> Level
+    Render --> Art[GameArt: cached PNGs and animation]
+    Render --> HUD[HUD: status and outcome cards]
+    Render -. reads snapshots .-> Entities
+    Input --> SDL[Pygame events, display, fonts and clock]
+    Art --> SDL
+    HUD --> SDL
+    Game --> SDL
 ```
 
-Arrows mean depends on or calls; input data flows from the adapter through Game to Session. Rendering reads model state, never the reverse. Geometry is colocated with collision systems but has no entity dependency, preventing a circular import. This flowchart is a component representation rather than native UML component syntax.
+Arrows indicate dependencies/calls; rendering only reads model values. Game owns state and Level owns run data (ADR-007); there is no implemented GameSession class. Plain geometry/entities/rule systems can be tested without a visible display. This flowchart represents components because Mermaid has no native UML component syntax.

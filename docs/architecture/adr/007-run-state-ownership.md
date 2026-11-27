@@ -1,6 +1,6 @@
 # ADR-007 — Incremental run-state ownership
 
-Date: 2026-11-27. Status: implemented for Milestone 9; owner milestone review pending.
+Date: 2026-11-27. Status: implemented for Milestone 9; accepted through owner milestone confirmation.
 
 Context: ADR-005 specifies explicit states and replacement of a run on restart. The target UML includes GameSession; current tested motion, damage and collection coordination lives in Game and Level.
 

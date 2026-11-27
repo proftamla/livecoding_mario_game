@@ -34,3 +34,7 @@ VS Code: **Platform Adventure — Milestone 12**, F5. Click the window. A/D or a
 ## Evidence and gate
 
 180 automated tests and all 11 native check stages passed. [Results and screenshots](../testing/milestone-12-results.md). The native check posts SDL events; physical keyboard/window controls and debugger stepping remain manual review items. Owner confirmation, broader final QA/compatibility checks and GitHub/publication readiness remain separate work. No further phase begins until review.
+
+## Owner review
+
+Milestone 12 confirmed on 2026-11-27. Owner authorized final QA, documentation completion and pushing the complete game/assets to proftamla/livecoding_mario_game. Original status above is historical.

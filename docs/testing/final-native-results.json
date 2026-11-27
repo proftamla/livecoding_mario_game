@@ -1,0 +1,25 @@
+{
+  "duration_seconds": 900.0568186670134,
+  "required_seconds": 900,
+  "driver": "cocoa",
+  "python": "3.13.5",
+  "pygame": "2.5.8",
+  "pygame_ce": true,
+  "sdl": [
+    2,
+    32,
+    10
+  ],
+  "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "physical_input_tested": false,
+  "fixtures_used": false,
+  "input_mode": "deterministic InputFrame controller",
+  "restarts": 254,
+  "wins": 127,
+  "game_overs": 127,
+  "performance_sample_seconds": 60.00668120800401,
+  "average_fps": 59.36005671856556,
+  "clean_exit": true,
+  "error": null,
+  "passed": true
+}

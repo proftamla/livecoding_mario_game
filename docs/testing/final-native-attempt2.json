@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "last_logged_seconds": 177.0,
+  "last_logged_restarts": 50,
+  "average_fps_60s": 59.336588941956215,
+  "error": "pygame.error: Blit combination not supported in screen.blit(art.background,(0,0))",
+  "context": "Two separate native Pygame checks were running concurrently. Cause not established. Retest sequentially in isolation. No production fix claimed."
+}

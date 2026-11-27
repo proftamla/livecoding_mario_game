@@ -1,115 +1,117 @@
-# Python Platform Adventure — livecoding_mario_game
+# Meadow Run — Python Platform Adventure
 
-Educational Python/Pygame platform adventure developed systematically through the SDLC.
+A complete single-level 2D platform adventure built with Python and Pygame during an educational SDLC livecoding project. All **12 milestones were confirmed by the project owner**. Requirements, design decisions, UML, test evidence and original artwork are included.
 
-## Current status
+![Meadow Run](docs/screenshots/milestone-12-meadow.png)
 
-Phase 1 and Phase 2 approved on 2026-11-26. **Milestones 1–11 confirmed. Milestone 12 adds original artwork, animated characters and polished UI; awaiting owner review.**
+Run and jump across grassy platforms, collect four coins, avoid or shoot the patrolling beetle, and reach the green flag. Start with three health points; enemy contact grants one second of immunity after damage. Falling into the left pit costs health and respawns you if health remains. Coins award 10 points each and are optional for victory. Both game over and victory freeze gameplay; restart restores the full level.
 
-The 960×540 Pygame game is now presented as **Meadow Run**, with an original animated human explorer, woodland beetle, illustrated scenery, grassy platforms and a compact HUD. Move with Left/Right or A/D; release to stop. Opposite keys cancel and window boundaries keep the player visible. Escape/close exits. Space jumps while grounded. Solid ground and two raised platforms support landings and block sides/undersides; walking off an edge triggers falling. Four gold coins award 10 points each, once per playthrough. The HUD shows score and coins remaining. A red enemy patrols and reverses. Start with 3 health; contact costs 1 with 1 second immunity. The leftmost 120 pixels are a pit: falls cost 1 and respawn you if health remains, preserving score and coins. Zero health shows GAME OVER; reaching the green flag alive shows YOU WIN. Both freeze gameplay; press R for a fresh run. Coins are optional for winning. F fires in the last movement direction; shots stop at solids and remove the first enemy hit, with no score bonus.
+## Quick start
 
-- [Milestone 12 explanation](docs/implementation/milestone-12.md)
-- [Milestone 12 verification results](docs/testing/milestone-12-results.md)
-- [Artwork provenance and exact prompts](docs/implementation/artwork-provenance.md)
-- [Milestone 11 explanation](docs/implementation/milestone-11.md)
-- [Milestone 11 verification results](docs/testing/milestone-11-results.md)
-- [Milestone 10 explanation](docs/implementation/milestone-10.md)
-- [Milestone 10 verification results](docs/testing/milestone-10-results.md)
-- [Milestone 9 explanation](docs/implementation/milestone-9.md)
-- [Milestone 9 verification results](docs/testing/milestone-9-results.md)
-- [Milestone 8 explanation](docs/implementation/milestone-8.md)
-- [Milestone 8 verification results](docs/testing/milestone-8-results.md)
-- [Milestone 7 explanation](docs/implementation/milestone-7.md)
-- [Milestone 7 verification results](docs/testing/milestone-7-results.md)
-- [Milestone 6 explanation](docs/implementation/milestone-6.md)
-- [Milestone 6 verification results](docs/testing/milestone-6-results.md)
-- [Milestone 5 explanation](docs/implementation/milestone-5.md)
-- [Milestone 5 verification results](docs/testing/milestone-5-results.md)
-- [Milestone 4 explanation](docs/implementation/milestone-4.md)
-- [Milestone 4 verification results](docs/testing/milestone-4-results.md)
-- [Milestone 3 explanation](docs/implementation/milestone-3.md)
-- [Milestone 3 verification results](docs/testing/milestone-3-results.md)
-- [Milestone 2 explanation](docs/implementation/milestone-2.md)
-- [Milestone 2 verification results](docs/testing/milestone-2-results.md)
-- [Milestone 1 explanation](docs/implementation/milestone-1.md)
-- [Milestone 1 verification results and limitations](docs/testing/milestone-1-results.md)
-- [Requirements](docs/requirements/phase-1-requirements.md)
-- [Architecture](docs/architecture/overview.md)
-- [UML diagrams](docs/uml/README.md)
-- [Architecture Decision Records](docs/architecture/adr/README.md)
-- [Verification design](docs/testing/verification-plan.md)
-- [Development workflow](docs/development-workflow.md)
-- Repository: https://github.com/proftamla/livecoding_mario_game
+Verified target: **macOS ARM64, Python 3.13.5, Pygame Community Edition 2.5.8 (SDL 2.32.10)**. Install Python 3.13, Git and Visual Studio Code, then:
+
+```sh
+git clone https://github.com/proftamla/livecoding_mario_game.git
+cd livecoding_mario_game
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m src.main
+```
+
+On the original development machine, `/opt/anaconda3/bin/python3 -m venv .venv` is the verified alternative to `python3.13 -m venv .venv`. Runtime-only installation uses `requirements.txt`. Additional Python versions, Windows and Linux have not been certified. The game is a **desktop window**, not a browser game; it needs no server or network connection. All artwork ships in this repository.
+
+## Runtime upgrade from earlier milestones
+
+Final QA selected `pygame-ce==2.5.8` after the original Pygame 2.6.1 wheel crashed during a long native soak on this Mac. It uses the same `import pygame` API. Fresh virtual environments need only the pinned requirements above. For an existing milestone environment:
+
+```sh
+python -m pip uninstall -y pygame
+python -m pip install -r requirements-dev.txt
+```
+
+Do not install pygame and pygame-ce together; both provide the pygame module. See [ADR-009](docs/architecture/adr/009-native-runtime-compatibility.md) and [final QA](docs/testing/final-qa.md). Historical milestone evidence records the earlier runtime.
+
+## Controls
+
+Click the game window to focus it.
+
+| Key | Action |
+|---|---|
+| A/D or Left/Right arrows | Move and face left/right |
+| Space | Jump while grounded |
+| F | Fire one shot in the last movement direction; 0.25-second cooldown |
+| R | Restart after game over or victory |
+| Escape or window close | Exit |
+
+Shots stop at the nearest solid/enemy hit. One shot defeats one enemy without bonus score. Holding Space or F does not repeat the action. Focus loss clears held input. The dark left-edge gap is a pit; distant landscape is decorative scenery.
+
+## Run, test and debug
+
+From the repository root, without activating the environment:
+
+```sh
+.venv/bin/python -m src.main
+.venv/bin/python -m pytest -q
+.venv/bin/python -m pip check
+```
+
+Tests use a dummy SDL display. To run the native scripted review check on macOS:
+
+```sh
+.venv/bin/python -m tools.check_milestone12_native
+```
+
+The full release soak takes 15 minutes and requires a native display:
+
+```sh
+.venv/bin/python -m tools.check_final_native
+```
+
+Open the repository folder in VS Code (`code .`). Install its recommended Python/Python Debugger/Pylance extensions, select `.venv/bin/python`, and choose **Platform Adventure — Milestone 12** in Run and Debug. F5 starts; F10 steps over; F11 steps into; Shift+F5 stops. Breakpoints in `Game.update`, `CollisionManager.move_and_resolve` and `ProjectileSystem.step` expose the main rules. The Testing panel discovers pytest. Interactive debugger stepping remains a manual verification item.
 
 ## Internal documentation website
 
-For a readable handbook with searchable requirements, plain-language explanations and rendered UML, see [website instructions](documentation/README.md).
+The optional read-only handbook provides searchable requirements, explanations, rendered UML, portrait-friendly zoom/focus viewers, decisions and test evidence. Node/npm are needed only for this viewer, not the game:
 
 ```sh
 npm ci --prefix documentation
 python3 documentation/serve.py
 ```
 
-Open http://127.0.0.1:8765. This runs the documentation viewer; Milestone 12 awaits owner review.
+Open http://127.0.0.1:8765. The server binds only to the local loopback interface and reads Markdown directly from the project. No CDN or online account is required at runtime.
 
-## Technology
+## Project map
 
-Python, Pygame, Visual Studio Code, Git, GitHub. The execution target is a local desktop window, not a browser or localhost server.
-
-## Open in VS Code
-
-Open this repository folder using File → Open Folder, or run `code .` from its directory.
-
-## Setup, running, debugging and testing
-
-Verified locally with Python 3.13.5, Pygame 2.6.1 and pytest 8.3.5 on macOS ARM64. Use Python 3.13 for this setup; the system Python and Python 3.14 have not been verified for this project.
-
-From the repository root, create a virtual environment with your Python 3.13 installation. On this machine the verified command is:
-
-```sh
-/opt/anaconda3/bin/python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-python -m src.main
+```text
+src/
+  main.py                 Entry point
+  game/                   Loop, timing, state and configuration
+  entities/               Player, platform, coin, enemy, goal and projectile
+  levels/                 Immutable level blueprint and fresh runtime state
+  systems/                Input, geometry, collision, physics, damage, shooting
+  ui/                     Renderer, cached artwork and HUD
+assets/                   Original PNG artwork, provenance and exact prompts
+tests/                    Automated unit/integration/lifecycle checks
+tools/                    Scripted native verification tools
+docs/                     Requirements, architecture, UML, milestones and evidence
+documentation/            Optional local handbook website
+.vscode/                  Interpreter, debugger and test configuration
 ```
 
-On another machine, replace the first command with `python3.13 -m venv .venv` after installing Python 3.13. Runtime-only installation uses `requirements.txt`. Windows setup and compatibility will be verified separately before support is claimed.
+- [Requirements and acceptance](docs/requirements/phase-1-requirements.md)
+- [Current architecture](docs/architecture/overview.md) and [ADRs](docs/architecture/adr/README.md)
+- [UML diagrams](docs/uml/README.md)
+- [Requirements-to-tests mapping](docs/testing/verification-plan.md)
+- [Final QA report](docs/testing/final-qa.md)
+- [Milestone 12 and earlier implementation records](docs/implementation/milestone-12.md)
+- [Artwork provenance and exact generation prompts](assets/README.md)
+- [Development workflow and approvals](docs/development-workflow.md)
 
-To run without activating the environment:
+## Validation and remaining limits
 
-```sh
-.venv/bin/python -m src.main
-```
-
-Escape or the window close button exits. Use Left/Right or A/D to move; Space jumps while grounded. Click the game window to focus it.
-
-Run tests:
-
-```sh
-.venv/bin/python -m pytest -q
-.venv/bin/python -m pip check
-```
-
-Tests use SDL's dummy display; launching the game normally uses the native desktop display. No localhost server is required for the game.
-
-### VS Code
-
-Open this repository folder. The Python, Python Debugger and Pylance extensions are already installed locally; recommended extensions are listed in `.vscode/extensions.json`.
-
-Use **Python: Select Interpreter** from the Command Palette if necessary and choose `.venv/bin/python`. Open `src/main.py`, choose **Platform Adventure — Milestone 12** in Run and Debug, then press **F5**. The launch configuration explicitly uses `.venv` and the repository working directory.
-
-For debugging, click the gutter beside the `Game(Renderer()).run()` line to set a breakpoint. F5 starts/continues; F10 steps over; F11 steps into; Shift+F5 stops. Interactive breakpoint stepping is documented but not yet manually verified. The Testing panel discovers the pytest suite.
-
-## Next step
-
-Review the character animations, scene, HUD, immunity feedback, shooting and outcome cards. Stop for owner approval before final acceptance and publication work.
+The automated suite, clean environment setup, native gameplay, performance and reliability results are recorded in the [final QA report](docs/testing/final-qa.md). Automated input is identified separately from physical keyboard usability and debugger checks. Original generated artwork is stored locally; no franchise assets were downloaded. Sound, scrolling, additional levels, persistence and multiplayer are outside this delivered version.
 
 ## Roadmap
 
-Requirements and architecture approved → Milestones 1–11 confirmed → Milestone 12 review → full QA → local execution verification → documentation completion → GitHub readiness.
-
-## Known issues and screenshots
-
-No confirmed game defect from the current checks. Physical close/Escape interaction and interactive debugger stepping remain manual review checks; see the results document. Final presentation polish and the optional projectile extension are implemented. Sound, scrolling and additional levels are outside this milestone. R restarts from GAME_OVER or WON. The fractional-contact defect found in Milestone 5 is fixed and documented in its results.
-
-![Milestone 12 Meadow Run](docs/screenshots/milestone-12-meadow.png)
+All 12 implementation milestones confirmed → final QA and GitHub publication → owner acceptance and any future enhancements. Historical milestone reports preserve the state and limitations at the time each milestone was reviewed.

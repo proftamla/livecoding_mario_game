@@ -1,0 +1,9 @@
+{
+  "history_blobs_checked": 429,
+  "history_secret_pattern_findings": [],
+  "tracked_files": 172,
+  "secret_pattern_findings": [],
+  "forbidden_tracked_paths": [],
+  "files_over_10MB": [],
+  "scope": "Tracked working-tree text and unique blobs in local Git history; pattern scan is not a guarantee that no secret exists."
+}

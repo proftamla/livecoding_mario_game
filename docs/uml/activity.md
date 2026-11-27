@@ -2,39 +2,31 @@
 
 ```mermaid
 flowchart TD
-    Start([Launch]) --> Init[Initialize adapters and fresh session]
-    Init --> Poll[Poll events and held keys]
+    Start([Launch]) --> Init[Fresh Level, input and timing]
+    Init --> Poll[Poll input and pace frame]
     Poll --> Quit{Quit requested?}
-    Quit -->|Yes| Cleanup[Release Pygame resources]
+    Quit -->|Yes| Cleanup[Release display and fonts]
     Cleanup --> End([Exit])
-    Quit -->|No| Restart{Terminal state and R pressed?}
-    Restart -->|Yes| Reset[Replace run and clear input/time backlog]
+    Quit -->|No| Restart{Terminal and fresh R?}
+    Restart -->|Yes| Reset[Replace run, clear input and backlog]
+    Reset --> Draw[Draw scene, HUD and outcome]
     Restart -->|No| State{PLAYING?}
-    Reset --> Draw[Render scene, HUD and state overlay]
     State -->|No| Draw
-    State -->|Yes| Acc[Accumulate capped elapsed time]
-    Acc --> Step{Fixed step available and within budget?}
-    Step -->|No| Draw
-    Step -->|Yes| Move[Tick immunity, consume jump edge, set movement]
-    Move --> Physics[Resolve X, apply gravity, resolve Y]
-    Physics --> Enemies[Advance enemy patrols]
-    Enemies --> Fall{Below fall boundary?}
-    Fall -->|Yes| Damage[Remove health; respawn if alive]
-    Fall -->|No| Coins[Collect coins and update score]
-    Coins --> Contact[Apply at most one enemy damage if vulnerable]
-    Contact --> Dead{Health zero?}
-    Damage --> Dead
-    Dead -->|Yes| Over[Set GAME_OVER]
-    Dead -->|No| Fell{Fall handled this step?}
-    Fell -->|Yes| Consume[Consume fixed time step]
-    Fell -->|No| Goal{Overlaps exit?}
-    Goal -->|Yes| Won[Set WON]
-    Goal -->|No| Consume
-    Over --> Draw
-    Won --> Draw
-    Consume --> Step
-    Draw --> Pace[Limit rendering toward 60 FPS]
-    Pace --> Poll
+    State -->|Yes| Fixed{Fixed update due?}
+    Fixed -->|No| Draw
+    Fixed -->|Yes| Motion[Tick timers, move player, advance enemies]
+    Motion --> Fall{Below fall boundary?}
+    Fall -->|Yes| Recover[Damage, respawn if alive, clear shots]
+    Fall -->|No| Triggers[Coins, firing, shots, surviving-enemy contact]
+    Recover --> Health{Health zero?}
+    Triggers --> Health
+    Health -->|Yes| Lose[GAME_OVER]
+    Health -->|No| Goal{No fall and goal overlap?}
+    Goal -->|Yes| Win[WON]
+    Goal -->|No| Fixed
+    Lose --> Draw
+    Win --> Draw
+    Draw --> Poll
 ```
 
-Flowchart notation represents a UML activity view. Quit has priority; terminal states freeze simulation while input and drawing remain active. Restart clears stale inputs and time. Error exits must also release initialized resources.
+Terminal states freeze gameplay and animation but keep restart/quit available. The timer caps catch-up at 12 updates per frame. This flowchart is an activity representation using Mermaid's supported syntax.

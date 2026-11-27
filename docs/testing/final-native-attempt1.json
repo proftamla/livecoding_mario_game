@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "phase": "fall",
+  "observed_health": 1,
+  "observed_x": 460,
+  "observed_input_horizontal": 0,
+  "finding": "The SDL-driven soak stopped receiving held movement, consistent with the intentional focus-loss clear. No game exception preceded the probe stall.",
+  "change": "Use explicit InputFrame controller for long-running automated soak; real SDL keyboard checks remain separate."
+}

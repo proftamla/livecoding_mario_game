@@ -1,25 +1,11 @@
-# Phase 2 — Architecture and design review
+# Architecture and design
 
-Status: APPROVED by project owner on 2026-11-26.
-Phases 1 and 2 are approved; Milestones 1 and 2 implement the window and timing foundation.
+Phase 2 approved on 2026-11-26; all 12 implementation milestones confirmed on 2026-11-27. Current documentation has been reconciled with the delivered code. Historical design refinements are preserved in the milestone records and Git history.
 
-## Deliverables
+- [Architecture overview](overview.md)
+- [Responsibilities and module/update structure](architecture.md)
+- [Mermaid UML](../uml/README.md)
+- [Architecture Decision Records](adr/README.md)
+- [Traceability and verification](../testing/verification-plan.md)
 
-- [Architecture overview, responsibilities and module structure](overview.md)
-- [Mermaid UML diagrams](../uml/README.md)
-- [Six Architecture Decision Records](adr/README.md)
-- [Requirement traceability and verification design](../testing/verification-plan.md)
-
-## Review checklist
-
-- Clear responsibilities, dependency direction and module layout.
-- Explicit simulation timing, collisions, damage precedence and complete restart behavior.
-- Use case, class, sequence, activity and component views included.
-- Every Must functional requirement mapped to planned checks.
-- Projectiles excluded; environment versions, OS scope, hardware and dimensions remain setup decisions.
-
-Approval record: APPROVED on 2026-11-26. Milestones 1–4 subsequently confirmed. Milestone 5 implements solid platform collisions and awaits confirmation before Milestone 6. See [implementation notes](../implementation/milestone-5.md).
-
-## Optional extension — Milestone 11
-
-Owner confirmed Milestone 10 and explicitly requested projectile mechanics on 2026-11-27. Original MVP exclusions above remain historical baseline decisions. ProjectileSystem and Level-owned shots now implement FR-016; details and design are in [Milestone 11](../implementation/milestone-11.md). Shots update after falls/coins and before enemy contact damage; first hit removes an enemy, score remains coin-only. Owner review pending before Milestone 12.
+ADRs 001–006 are the approved baseline. ADR-007 records incremental Game/Level state ownership; ADR-008 records original artwork and cached presentation. The owner explicitly added optional projectiles in Milestone 11.

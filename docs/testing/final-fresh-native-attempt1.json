@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "stage": 9,
+  "health": 1,
+  "x": 335,
+  "focused": false,
+  "error": "SDL-scripted movement stopped after focus loss while another native check was running.",
+  "scope": "Fresh setup/tests/artwork loading passed; full native route did not complete."
+}

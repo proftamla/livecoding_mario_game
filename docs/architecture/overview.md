@@ -1,27 +1,15 @@
-# Phase 2 — Architecture and design
+# Current architecture overview
 
-Status: APPROVED by project owner on 2026-11-26.
-Prerequisite: [approved Phase 1](../requirements/phase-1-requirements.md).
-Phase 2 design was approved. Milestone 1 now implements the initial window slice; remaining design elements are future work.
+All 12 milestones confirmed on 2026-11-27. This page describes the delivered implementation; individual milestone documents retain its development history.
 
-## Deliverables
+The application has four boundaries: keyboard input becomes plain InputFrame data; deterministic rules update Level-owned entities; read-only snapshots are drawn by the renderer; Game manages the window, timing and explicit PLAYING/GAME_OVER/WON states.
 
-- [Architecture, responsibilities and module structure](architecture.md)
-- [Mermaid UML index](../uml/README.md)
-- [Architecture Decision Records](adr/README.md)
-- [Requirements traceability and validation design](../testing/verification-plan.md)
+Game advances fixed 1/120-second updates with a 0.1-second per-frame cap and draws toward 60 FPS. Level constructs fresh players/enemies from immutable definitions and owns remaining coins, score, projectiles and cooldown. Restart replaces the complete Level and clears input/timing. GameState lives in Game; the original proposed GameSession wrapper was not extracted (ADR-007).
 
-## Review checklist
+Physics resolves swept X movement, then gravity/Y movement. Enemy patrol uses safe authored paths. Damage handles falls and contact. ProjectileSystem performs nearest-hit horizontal sweeps and removes hit enemies. Renderer, GameArt and HUD draw original local artwork without changing gameplay state. Animations use simulation time and freeze with terminal states.
 
-- Responsibilities and dependency direction are understandable for a live demonstration.
-- State transitions, update order, collision behavior, damage and restart are unambiguous.
-- Required use case, class, sequence, activity and component views are present.
-- Every Must requirement maps to a component and planned verification.
-- MVP excludes projectiles; no optional behavior is implemented early.
-- Environment versions, reference hardware and supported OS are verified in Milestone 1 before implementation proceeds.
-
-Approval record: APPROVED on 2026-11-26. Milestones 1–4 subsequently confirmed. Milestone 5 implements solid platform collisions and awaits confirmation before Milestone 6. See [implementation notes](../implementation/milestone-5.md).
-
-## Optional extension — Milestone 11
-
-Owner confirmed Milestone 10 and explicitly requested projectile mechanics on 2026-11-27. Original MVP exclusions above remain historical baseline decisions. ProjectileSystem and Level-owned shots now implement FR-016; details and design are in [Milestone 11](../implementation/milestone-11.md). Shots update after falls/coins and before enemy contact damage; first hit removes an enemy, score remains coin-only. Owner review pending before Milestone 12.
+- [Responsibilities and update contract](architecture.md)
+- [UML views](../uml/README.md)
+- [Architecture decisions](adr/README.md)
+- [Requirements/test mapping](../testing/verification-plan.md)
+- [Final QA](../testing/final-qa.md)

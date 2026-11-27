@@ -1,6 +1,6 @@
 # ADR-008 — Original artwork and cached presentation
 
-Date: 2026-11-27. Status: implemented in Milestone 12; owner review pending.
+Date: 2026-11-27. Status: implemented in Milestone 12; accepted through owner milestone confirmation.
 
 Context: the owner requested real characters and scenes with the feel of a finished classic platform game. Existing rules and collision dimensions were already tested.
 

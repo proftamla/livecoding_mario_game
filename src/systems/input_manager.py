@@ -7,7 +7,7 @@ from src.systems.input_frame import InputFrame
 LEFT_KEYS = {pygame.K_LEFT, pygame.K_a}
 RIGHT_KEYS = {pygame.K_RIGHT, pygame.K_d}
 MOVEMENT_KEYS = LEFT_KEYS | RIGHT_KEYS
-CONTROL_KEYS = MOVEMENT_KEYS | {pygame.K_SPACE, pygame.K_r}
+CONTROL_KEYS = MOVEMENT_KEYS | {pygame.K_SPACE, pygame.K_r, pygame.K_f}
 
 
 class InputManager:
@@ -22,6 +22,7 @@ class InputManager:
         quit_requested = False
         jump_pressed = False
         restart_pressed = False
+        fire_pressed = False
         focus_lost = False
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -33,6 +34,7 @@ class InputManager:
                 self.focused = False
                 jump_pressed = False
                 restart_pressed = False
+                fire_pressed = False
                 focus_lost = True
             elif event.type == pygame.WINDOWFOCUSGAINED:
                 # Require a fresh press instead of resuming an old held direction.
@@ -48,6 +50,9 @@ class InputManager:
                 if event.key == pygame.K_r and event.key not in self.held_keys:
                     if not getattr(event, "repeat", False):
                         restart_pressed = True
+                if event.key == pygame.K_f and event.key not in self.held_keys:
+                    if not getattr(event, "repeat", False):
+                        fire_pressed = True
                 if event.key in CONTROL_KEYS:
                     self.held_keys.add(event.key)
             elif event.type == pygame.KEYUP:
@@ -56,5 +61,5 @@ class InputManager:
         right = bool(self.held_keys & RIGHT_KEYS)
         return InputFrame(
             horizontal=int(right) - int(left), quit_requested=quit_requested,
-            jump_pressed=jump_pressed, focus_lost=focus_lost, restart_pressed=restart_pressed,
+            jump_pressed=jump_pressed, focus_lost=focus_lost, restart_pressed=restart_pressed, fire_pressed=fire_pressed,
         )

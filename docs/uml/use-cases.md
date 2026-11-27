@@ -14,6 +14,7 @@ flowchart LR
         Enemy([Avoid enemies and manage health])
         End([View victory or game over])
         Restart([Restart run])
+        Shoot([Fire projectile to defeat enemy])
         Quit([Exit game])
         Setup([Read setup and run locally])
         Test([Run and review tests])
@@ -26,6 +27,7 @@ flowchart LR
     Player --> Enemy
     Player --> End
     Player --> Restart
+    Player --> Shoot
     Player --> Quit
     Owner --> Review
     Developer --> Setup
@@ -33,4 +35,4 @@ flowchart LR
     Visitor --> Setup
 ```
 
-Runtime actor: Player. Other actors interact with project artifacts rather than in-game features. Browser gameplay and optional shooting are excluded from this MVP view. Traceability: FR-001 through FR-015 and US-010 documentation/setup needs.
+Runtime actor: Player. Other actors interact with project artifacts rather than in-game features. Browser gameplay is excluded. Shooting is the explicitly authorized Milestone 11 extension (FR-016/US-012), outside the original MVP baseline. Other traceability: FR-001 through FR-015 and US-010 documentation/setup needs.

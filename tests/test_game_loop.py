@@ -29,9 +29,9 @@ def test_frames_are_paced_and_quit_prevents_further_update_or_render(monkeypatch
     renderer = Renderer()
     draw = renderer.draw
 
-    def record_draw(screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None):
+    def record_draw(screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None, projectiles=()):
         operations.append(("draw", stats.frame_count, stats.update_count))
-        draw(screen, stats, player, platforms, coins, score, enemies, state, goal)
+        draw(screen, stats, player, platforms, coins, score, enemies, state, goal, projectiles)
 
     monkeypatch.setattr(renderer, "draw", record_draw)
     game = Game(renderer)
@@ -66,9 +66,9 @@ def test_keyboard_drives_player_and_release_stops_before_quit(monkeypatch):
     draw = renderer.draw
     positions = []
 
-    def observe(screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None):
+    def observe(screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None, projectiles=()):
         positions.append((player.x, player.vx))
-        draw(screen, stats, player, platforms, coins, score, enemies, state, goal)
+        draw(screen, stats, player, platforms, coins, score, enemies, state, goal, projectiles)
 
     monkeypatch.setattr(renderer, 'draw', observe)
     game = Game(renderer)
@@ -104,9 +104,9 @@ def test_space_held_through_landing_needs_fresh_press_to_jump_again(monkeypatch)
     draw = renderer.draw
     snapshots = []
 
-    def observe(screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None):
+    def observe(screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None, projectiles=()):
         snapshots.append(player)
-        draw(screen, stats, player, platforms, coins, score, enemies, state, goal)
+        draw(screen, stats, player, platforms, coins, score, enemies, state, goal, projectiles)
 
     monkeypatch.setattr(renderer, 'draw', observe)
     Game(renderer).run()

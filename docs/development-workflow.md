@@ -60,3 +60,7 @@ Milestone 8 confirmed. FR-011 game over and FR-012 restart from game over implem
 ## Milestone 10 progress — 2026-11-27
 
 Milestone 9 confirmed. FR-013 goal/victory and the remaining goal/terminal/restart portions of FR-009/012/014 implemented with automated/native evidence. Coins remain optional for victory. See [results](testing/milestone-10-results.md). Await confirmation before Milestone 11 (optional projectiles). Earlier gate entries are historical; full MVP/project acceptance is not implied by milestone tests alone.
+
+## Milestone 11 progress — 2026-11-27
+
+Milestone 10 confirmed; owner explicitly requested optional projectiles. FR-016 behavior/acceptance and design recorded before coding in [Milestone 11](implementation/milestone-11.md). This extension adds shooting and enemy defeat outside the original MVP baseline. Await owner confirmation before Milestone 12. Earlier exclusions/statuses record the original baseline or earlier milestones.

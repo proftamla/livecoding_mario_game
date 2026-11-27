@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "stage": 1,
+  "error": "Timed out waiting for first visible projectile",
+  "cause": "Unconfirmed: startup focus/event ordering or a shot completing before a rendered frame; no stage evidence was captured.",
+  "changes_before_retry": "Close the older review window; warm up native window before posting F."
+}

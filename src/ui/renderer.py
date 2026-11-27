@@ -6,6 +6,7 @@ from src.entities.player import PlayerView
 from src.entities.platform import Platform
 from src.entities.coin import Coin
 from src.entities.goal import Goal
+from src.systems.geometry import AABB
 from src.entities.enemy import EnemyView
 from src.game.config import ACCENT_COLOR, BACKGROUND_COLOR, TEXT_COLOR
 from src.game.loop_stats import LoopStats
@@ -14,15 +15,15 @@ from src.game.state import GameState
 
 class Renderer:
     def draw(self, screen: pygame.Surface, stats: LoopStats, player: PlayerView, platforms: tuple[Platform, ...] = (),
-             coins: tuple[Coin, ...] = (), score: int = 0, enemies: tuple[EnemyView, ...] = (), state: GameState = GameState.PLAYING, goal: Goal | None = None) -> None:
+             coins: tuple[Coin, ...] = (), score: int = 0, enemies: tuple[EnemyView, ...] = (), state: GameState = GameState.PLAYING, goal: Goal | None = None, projectiles: tuple[AABB, ...] = ()) -> None:
         screen.fill(BACKGROUND_COLOR)
         title_font = pygame.font.Font(None, 44)
         body_font = pygame.font.Font(None, 27)
         fps = f"{stats.fps:.1f}" if stats.fps else "warming up"
         lines = (
             ("PLATFORM ADVENTURE", title_font, TEXT_COLOR, 48),
-            ("Milestone 10 | Reach the green exit", body_font, ACCENT_COLOR, 90),
-            ("Move: Left / Right or A / D   |   Space: jump   |   Escape: exit", body_font, TEXT_COLOR, 130),
+            ("Milestone 11 | Projectiles", body_font, ACCENT_COLOR, 90),
+            ("Move: Arrows / A / D   |   Space: jump   |   F: fire   |   Escape: exit", body_font, TEXT_COLOR, 130),
             (f"Score: {score}   |   Coins remaining: {len(coins)}   |   10 points per coin", body_font, (255, 211, 94), 175),
             (f"Health: {player.health} / 3   |   Immunity: {player.immunity_remaining:.1f}s   |   Left edge: pit", body_font, TEXT_COLOR, 210),
             (f"X: {player.x:.1f}   Y: {player.y:.1f}   Vertical speed: {player.vy:.0f}", body_font, TEXT_COLOR, 470),
@@ -58,6 +59,10 @@ class Renderer:
             pygame.draw.rect(screen, TEXT_COLOR, rect, width=2, border_radius=4)
             eye_x = rect.right - 9 if enemy.direction > 0 else rect.left + 5
             pygame.draw.rect(screen, BACKGROUND_COLOR, (eye_x, rect.top + 8, 4, 6))
+        for shot in projectiles:
+            pygame.draw.rect(screen, (255, 184, 85),
+                             pygame.Rect(round(shot.x), round(shot.y), round(shot.width), round(shot.height)),
+                             border_radius=3)
         body = pygame.Rect(round(player.x), round(player.y), player.width, player.height)
         player_color = (255, 211, 94) if player.immunity_remaining > 0 else ACCENT_COLOR
         pygame.draw.rect(screen, player_color, body, border_radius=4)

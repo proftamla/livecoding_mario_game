@@ -1,0 +1,17 @@
+{
+  "passed": false,
+  "stage": 1,
+  "error": "Probe required a rendered projectile before advancing",
+  "evidence": {
+    "fire_pressed": true,
+    "focused": true,
+    "held_keys": [
+      102
+    ],
+    "cooldown_after_first_observation": 0.15833333333333335,
+    "shots": 0,
+    "enemies": 0
+  },
+  "finding": "F was processed and enemy removed within catch-up updates before the next rendered frame. Probe observability assumption was invalid.",
+  "fix": "Observe successful spawn at ProjectileSystem boundary and capture longer left-going shot."
+}

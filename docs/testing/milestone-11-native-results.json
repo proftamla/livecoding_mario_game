@@ -1,0 +1,64 @@
+{
+  "driver": "cocoa",
+  "physical_input_tested": false,
+  "fixtures_used": false,
+  "stages": [
+    {
+      "stage": "F fires right-facing projectile",
+      "health": 3,
+      "score": 0,
+      "enemies": 1,
+      "projectiles": 1,
+      "passed": true
+    },
+    {
+      "stage": "first hit removes enemy without points",
+      "health": 3,
+      "score": 0,
+      "enemies": 0,
+      "projectiles": 0,
+      "passed": true
+    },
+    {
+      "stage": "held F does not autofire",
+      "health": 3,
+      "score": 0,
+      "enemies": 0,
+      "projectiles": 0,
+      "passed": true
+    },
+    {
+      "stage": "fresh F fires left after turning",
+      "health": 3,
+      "score": 0,
+      "enemies": 0,
+      "projectiles": 1,
+      "passed": true
+    },
+    {
+      "stage": "unused shot removed at boundary or lifetime",
+      "health": 3,
+      "score": 0,
+      "enemies": 0,
+      "projectiles": 0,
+      "passed": true
+    },
+    {
+      "stage": "victory retained after enemy defeat",
+      "health": 3,
+      "score": 10,
+      "enemies": 0,
+      "projectiles": 0,
+      "passed": true
+    },
+    {
+      "stage": "restart restores enemy and clears shooting state",
+      "health": 3,
+      "score": 0,
+      "enemies": 1,
+      "projectiles": 0,
+      "passed": true
+    }
+  ],
+  "clean_exit": true
+}

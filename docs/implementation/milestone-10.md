@@ -34,3 +34,7 @@ VS Code: **Platform Adventure — Milestone 10**, F5. Click the game window. Mov
 Teach Goal data, update priority, shared terminal guard and Renderer overlay. Inspect the victory transition with a breakpoint. Interactive debugger stepping and physical keyboard/window controls remain manual review checks.
 
 [Results](../testing/milestone-10-results.md). Await confirmation before Milestone 11; projectiles remain optional and outside the original MVP.
+
+## Owner review
+
+Milestone 10 confirmed on 2026-11-27; optional Milestone 11 authorized. Prior future-work statements are historical.

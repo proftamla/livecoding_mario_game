@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from src.entities.player import Player
+from src.entities.projectile import Projectile
 from src.entities.coin import Coin
 from src.entities.goal import Goal
 from src.entities.enemy import Enemy
@@ -21,6 +22,8 @@ class Level:
     spawn: tuple[float, float] = DEFAULT_LEVEL.spawn
     spawn_grounded: bool = True
     goal: Goal | None = None
+    projectiles: tuple[Projectile, ...] = ()
+    fire_cooldown: float = 0.0
 
     @classmethod
     def from_definition(cls, definition: LevelDefinition = DEFAULT_LEVEL) -> "Level":

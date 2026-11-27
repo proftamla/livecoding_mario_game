@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "stage": 1,
+  "error": "Timed out waiting for first visible projectile after warm-up",
+  "cause": "Unconfirmed; inspect input and frame state before another retry."
+}

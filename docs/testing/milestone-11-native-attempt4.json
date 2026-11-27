@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "stage": 7,
+  "error": "Timed out at movement-to-victory stage after earlier shooting stages advanced",
+  "cause": "Unconfirmed: no final player/input snapshot captured.",
+  "changes_before_retry": "Added per-stage logging and timeout player/input details; no production code change.",
+  "retry": "All seven stages passed."
+}

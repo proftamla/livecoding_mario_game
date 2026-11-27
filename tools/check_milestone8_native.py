@@ -23,8 +23,8 @@ class HealthProbe(Renderer):
         self.results.append(dict(stage=name, health=player.health, immunity=player.immunity_remaining,
                                  score=score, x=player.x, y=player.y, passed=True))
 
-    def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None):
-        super().draw(screen, stats, player, platforms, coins, score, enemies, state, goal)
+    def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None, projectiles=()):
+        super().draw(screen, stats, player, platforms, coins, score, enemies, state, goal, projectiles)
         self.driver = pygame.display.get_driver()
         assert self.driver == 'cocoa'
         if monotonic() - self.started > 15:

@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Platform Adventure \u2014 Milestone 10",
+      "name": "Platform Adventure \u2014 Milestone 11",
       "type": "debugpy",
       "request": "launch",
       "module": "src.main",

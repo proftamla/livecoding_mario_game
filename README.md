@@ -4,10 +4,12 @@ Educational Python/Pygame platform adventure developed systematically through th
 
 ## Current status
 
-Phase 1 and Phase 2 approved on 2026-11-26. **Milestones 1–9 confirmed. Milestone 10 adds the exit and victory; awaiting confirmation before Milestone 11.**
+Phase 1 and Phase 2 approved on 2026-11-26. **Milestones 1–10 confirmed. Milestone 11 adds optional projectile mechanics; awaiting confirmation before Milestone 12.**
 
-The 960×540 Pygame window now contains a placeholder player. Move with Left/Right or A/D; release to stop. Opposite keys cancel and window boundaries keep the player visible. Escape/close exits. Space jumps while grounded. Solid ground and two raised platforms support landings and block sides/undersides; walking off an edge triggers falling. Four gold coins award 10 points each, once per playthrough. The HUD shows score and coins remaining. A red enemy patrols and reverses. Start with 3 health; contact costs 1 with 1 second immunity. The leftmost 120 pixels are a pit: falls cost 1 and respawn you if health remains, preserving score and coins. Zero health shows GAME OVER; reaching the green flag alive shows YOU WIN. Both freeze gameplay; press R for a fresh run. Coins are optional for winning.
+The 960×540 Pygame window now contains a placeholder player. Move with Left/Right or A/D; release to stop. Opposite keys cancel and window boundaries keep the player visible. Escape/close exits. Space jumps while grounded. Solid ground and two raised platforms support landings and block sides/undersides; walking off an edge triggers falling. Four gold coins award 10 points each, once per playthrough. The HUD shows score and coins remaining. A red enemy patrols and reverses. Start with 3 health; contact costs 1 with 1 second immunity. The leftmost 120 pixels are a pit: falls cost 1 and respawn you if health remains, preserving score and coins. Zero health shows GAME OVER; reaching the green flag alive shows YOU WIN. Both freeze gameplay; press R for a fresh run. Coins are optional for winning. F fires in the last movement direction; shots stop at solids and remove the first enemy hit, with no score bonus.
 
+- [Milestone 11 explanation](docs/implementation/milestone-11.md)
+- [Milestone 11 verification results](docs/testing/milestone-11-results.md)
 - [Milestone 10 explanation](docs/implementation/milestone-10.md)
 - [Milestone 10 verification results](docs/testing/milestone-10-results.md)
 - [Milestone 9 explanation](docs/implementation/milestone-9.md)
@@ -45,7 +47,7 @@ npm ci --prefix documentation
 python3 documentation/serve.py
 ```
 
-Open http://127.0.0.1:8765. This runs the documentation viewer; Milestone 10 awaits confirmation before Milestone 11.
+Open http://127.0.0.1:8765. This runs the documentation viewer; Milestone 11 awaits confirmation before Milestone 12.
 
 ## Technology
 
@@ -91,20 +93,20 @@ Tests use SDL's dummy display; launching the game normally uses the native deskt
 
 Open this repository folder. The Python, Python Debugger and Pylance extensions are already installed locally; recommended extensions are listed in `.vscode/extensions.json`.
 
-Use **Python: Select Interpreter** from the Command Palette if necessary and choose `.venv/bin/python`. Open `src/main.py`, choose **Platform Adventure — Milestone 10** in Run and Debug, then press **F5**. The launch configuration explicitly uses `.venv` and the repository working directory.
+Use **Python: Select Interpreter** from the Command Palette if necessary and choose `.venv/bin/python`. Open `src/main.py`, choose **Platform Adventure — Milestone 11** in Run and Debug, then press **F5**. The launch configuration explicitly uses `.venv` and the repository working directory.
 
 For debugging, click the gutter beside the `Game(Renderer()).run()` line to set a breakpoint. F5 starts/continues; F10 steps over; F11 steps into; Shift+F5 stops. Interactive breakpoint stepping is documented but not yet manually verified. The Testing panel discovers the pytest suite.
 
 ## Next step
 
-Review the green exit, frozen victory and R restart. Confirm Milestone 10 before discussing Milestone 11: optional projectile mechanics.
+Review F shooting, enemy defeat, wall blocking and restart. Confirm Milestone 11 before Milestone 12: UI improvements and game polish.
 
 ## Roadmap
 
-Requirements and architecture approved → Milestones 1–9 confirmed → Milestone 10 review → remaining incremental implementation → full QA → local execution verification → documentation completion → GitHub readiness.
+Requirements and architecture approved → Milestones 1–10 confirmed → Milestone 11 review → remaining incremental implementation → full QA → local execution verification → documentation completion → GitHub readiness.
 
 ## Known issues and screenshots
 
-No confirmed game defect from the current checks. Physical close/Escape interaction and interactive debugger stepping remain manual review checks; see the results document. Optional projectiles and final polish remain future work. R restarts from GAME_OVER or WON. The fractional-contact defect found in Milestone 5 is fixed and documented in its results.
+No confirmed game defect from the current checks. Physical close/Escape interaction and interactive debugger stepping remain manual review checks; see the results document. Final polish remains future work. The optional projectile extension is implemented. R restarts from GAME_OVER or WON. The fractional-contact defect found in Milestone 5 is fixed and documented in its results.
 
-![Milestone 10 victory](docs/screenshots/milestone-10-victory.png)
+![Milestone 11 projectile](docs/screenshots/milestone-11-projectile.png)

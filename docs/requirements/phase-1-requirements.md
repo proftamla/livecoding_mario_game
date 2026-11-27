@@ -62,7 +62,7 @@ Must = required for MVP; Could = optional. Numerical gameplay defaults below wer
 | FR-013 | Goal and winning state | Must | US-008 | Reaching exit alive displays victory and stops active gameplay. All coins are not required (approved default). |
 | FR-014 | Gameplay interface | Must | US-009 | Show score, health, controls and applicable game-over/victory message without obscuring essential gameplay. |
 | FR-015 | Application exit | Must | US-011 | Window close or Escape exits cleanly during gameplay and terminal states. |
-| FR-016 | Projectile mechanics | Could | US-012 | Excluded from MVP acceptance unless approved with detailed behavior and tests. |
+| FR-016 | Projectile mechanics (optional extension) | Could | US-012 | Milestone 11 authorized: fresh F fires in last movement direction, 0.25s cooldown, first solid/enemy hit consumes shot; enemy removed without bonus score. See detailed behavior and acceptance in Milestone 11 notes. |
 
 ## 6. Non-functional requirements
 
@@ -167,3 +167,7 @@ Milestone 8 confirmed. FR-011 game over and FR-012 restart from game over implem
 ## Milestone 10 progress — 2026-11-27
 
 Milestone 9 confirmed. FR-013 goal/victory and the remaining goal/terminal/restart portions of FR-009/012/014 implemented with automated/native evidence. Coins remain optional for victory. See [results](../testing/milestone-10-results.md). Await confirmation before Milestone 11 (optional projectiles). Earlier gate entries are historical; full MVP/project acceptance is not implied by milestone tests alone.
+
+## Milestone 11 progress — 2026-11-27
+
+Milestone 10 confirmed; owner explicitly requested optional projectiles. FR-016 behavior/acceptance and design recorded before coding in [Milestone 11](../implementation/milestone-11.md). This extension adds shooting and enemy defeat outside the original MVP baseline. Await owner confirmation before Milestone 12. Earlier exclusions/statuses record the original baseline or earlier milestones.

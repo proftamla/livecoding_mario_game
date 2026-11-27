@@ -123,3 +123,7 @@ PhysicsSystem now applies vertical acceleration, a downward velocity cap and a s
 ## Milestone 5 refinement
 
 Level now owns the Player and immutable Platform surfaces built from LevelDefinition. CollisionManager resolves swept face crossings on X then Y, and PhysicsSystem handles velocity/support responses. The scalar floor special case and direct window clamp were replaced by ground/side rectangles. Initial spawn penetration is rejected; initial support is derived from geometry. Contact uses a 1e-9-pixel rounding tolerance. Coins/enemies/triggers remain later work. Earlier milestone sections are implementation history.
+
+## Optional extension — Milestone 11
+
+Owner confirmed Milestone 10 and explicitly requested projectile mechanics on 2026-11-27. Original MVP exclusions above remain historical baseline decisions. ProjectileSystem and Level-owned shots now implement FR-016; details and design are in [Milestone 11](../implementation/milestone-11.md). Shots update after falls/coins and before enemy contact damage; first hit removes an enemy, score remains coin-only. Owner review pending before Milestone 12.

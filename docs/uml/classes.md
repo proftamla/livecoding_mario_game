@@ -256,3 +256,32 @@ classDiagram
 ```
 
 Current implementation after Milestone 10: Goal, WON and victory restart exist. Game owns state as ADR-007 records, while Level owns entities/progress and shares immutable goal geometry. Earlier implementation statuses are historical; GameSession remains a possible extraction rather than an implemented class.
+
+## Milestone 11 projectile extension
+
+```mermaid
+classDiagram
+    class Projectile {
+        +float x
+        +float y
+        +float vx
+        +float remaining
+        +AABB bounds
+    }
+    class ProjectileSystem {
+        +tick_cooldown(level, dt)
+        +try_fire(level) bool
+        +step(level, dt)
+    }
+    Level "1" *-- "0..*" Projectile : mutable shots
+    Level : +float fire_cooldown
+    Player : +int facing
+    InputFrame : +bool fire_pressed
+    Game : +bool pending_fire
+    Game --> ProjectileSystem : fixed-step coordination
+    ProjectileSystem --> Level : removes hit enemies
+    Projectile ..> AABB : immutable render geometry
+    Renderer ..> AABB : reads shot bounds
+```
+
+Milestone 11 explicitly extends the original MVP. Shots/cooldown are Level-owned, frozen by the common terminal guard and reset with fresh Level construction. Enemy defeat awards no score. Older projectile exclusions are historical.

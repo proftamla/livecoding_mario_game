@@ -21,6 +21,7 @@ class PlayerView:
     grounded: bool
     health: int = MAX_HEALTH
     immunity_remaining: float = 0.0
+    facing: int = 1
 
 
 @dataclass
@@ -35,6 +36,7 @@ class Player:
     grounded: bool = True
     health: int = MAX_HEALTH
     immunity_remaining: float = 0.0
+    facing: int = 1
 
     @property
     def bounds(self) -> AABB:
@@ -43,6 +45,8 @@ class Player:
     def set_horizontal(self, direction: int) -> None:
         """Choose velocity; PhysicsSystem owns movement and solid resolution."""
         self.vx = direction * self.speed
+        if direction:
+            self.facing = 1 if direction > 0 else -1
 
     def request_jump(self) -> bool:
         """Apply one upward impulse only when supported by a solid surface."""
@@ -68,10 +72,11 @@ class Player:
 
     def respawn(self, spawn: tuple[float, float], grounded: bool) -> None:
         self.x, self.y = spawn
+        self.facing = 1
         self.vx = self.vy = 0.0
         self.grounded = grounded
         self.immunity_remaining = DAMAGE_IMMUNITY_SECONDS
 
     def snapshot(self) -> PlayerView:
         return PlayerView(self.x, self.y, self.width, self.height, self.vx, self.vy, self.grounded,
-                          self.health, self.immunity_remaining)
+                          self.health, self.immunity_remaining, self.facing)

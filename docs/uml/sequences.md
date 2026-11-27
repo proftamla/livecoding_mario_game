@@ -214,3 +214,32 @@ sequenceDiagram
 ```
 
 This implements the agreed lethal-damage priority and optional-coins victory rule. The earlier Milestone 9 restart sequence now applies to either GAME_OVER or WON.
+
+## Implemented shooting — Milestone 11
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant Input as InputManager
+    participant Game
+    participant Shots as ProjectileSystem
+    participant Level
+    participant Damage as DamageSystem
+    participant Renderer
+    Player->>Input: Fresh F press
+    Input-->>Game: fire_pressed
+    Note over Game: Buffer until a fixed update
+    Game->>Shots: tick_cooldown(level, dt)
+    Game->>Game: Player physics and enemy patrol
+    Game->>Damage: handle_fall(level)
+    alt Fall
+        Game->>Level: Clear shots and pending fire
+    else No fall
+        Game->>Level: collect_coins()
+        Game->>Shots: try_fire(level) for buffered edge
+        Game->>Shots: step(level, dt)
+        Shots->>Level: Consume first-hit shots and remove hit enemies
+        Game->>Damage: Contact with surviving enemies
+    end
+    Game->>Renderer: Draw shot bounds without mutation
+```

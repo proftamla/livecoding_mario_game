@@ -125,8 +125,8 @@ def test_real_event_loop_r_restarts_from_victory_and_exits():
             self.game = None
             self.states = []
 
-        def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None):
-            super().draw(screen, stats, player, platforms, coins, score, enemies, state, goal)
+        def draw(self, screen, stats, player, platforms=(), coins=(), score=0, enemies=(), state=None, goal=None, projectiles=()):
+            super().draw(screen, stats, player, platforms, coins, score, enemies, state, goal, projectiles)
             self.states.append(state)
             if len(self.states) == 1:
                 self.game.level.goal = Goal(AABB(470, 350, 40, 56))
